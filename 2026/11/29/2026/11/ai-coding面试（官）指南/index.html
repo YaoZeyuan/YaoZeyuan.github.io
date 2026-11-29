@@ -1,0 +1,895 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/static/img/favicon.png">
+  <link rel="icon" href="/static/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="姚泽源">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="AI Coding 面试(官)指南 AI Coding，又称许愿式编程，门槛极低但上限很高----我们很明确的知道自己和技术大牛之间差异巨大，但不知道差在哪里。而这篇文章算是一个反向思考：站在面试官视角，我们期望在观察候选人许愿 AI Coding 时希望看到什么，以据此优化自己的行为模式。 概要 AI Coding的考察一般分为五步：  观察编码过程----记录后续值得追问的要点 讲解需求架构-">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ai-coding面试（官）指南">
+<meta property="og:url" content="https://www.yaozeyuan.online/2026/11/29/2026/11/ai-coding%E9%9D%A2%E8%AF%95%EF%BC%88%E5%AE%98%EF%BC%89%E6%8C%87%E5%8D%97/index.html">
+<meta property="og:site_name" content="代号647">
+<meta property="og:description" content="AI Coding 面试(官)指南 AI Coding，又称许愿式编程，门槛极低但上限很高----我们很明确的知道自己和技术大牛之间差异巨大，但不知道差在哪里。而这篇文章算是一个反向思考：站在面试官视角，我们期望在观察候选人许愿 AI Coding 时希望看到什么，以据此优化自己的行为模式。 概要 AI Coding的考察一般分为五步：  观察编码过程----记录后续值得追问的要点 讲解需求架构-">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ij6xhsvdayj30te0ghapa.jpg">
+<meta property="og:image" content="http://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ij6xa352tzj32ii17ce28.jpg">
+<meta property="og:image" content="http://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ij7cnt4bzwj31n20ra127.jpg">
+<meta property="article:published_time" content="2026-11-29T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-11-29T07:32:57.220Z">
+<meta property="article:author" content="姚泽源">
+<meta property="article:tag" content="工作分享">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ij6xhsvdayj30te0ghapa.jpg">
+  
+  
+  
+  <title>ai-coding面试（官）指南 - 代号647</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/static/css/jinkai.css">
+<link rel="stylesheet" href="/static/css/customer.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.yaozeyuan.online","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":3},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"edcdb2b6206614cd62e6206e4c410bf5","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?edcdb2b6206614cd62e6206e4c410bf5";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.0.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>代号647</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/static/img/banner/background.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="ai-coding面试（官）指南"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-29 13:00" pubdate>
+          2026年11月29日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          <!-- compatible with older versions-->
+          5k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          <!-- compatible with older versions-->
+          42 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">ai-coding面试（官）指南</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1>AI Coding 面试(官)指南</h1>
+<p>AI Coding，又称许愿式编程，门槛极低但上限很高----我们很明确的知道自己和技术大牛之间差异巨大，但不知道差在哪里。而这篇文章算是一个反向思考：站在面试官视角，我们期望在观察候选人<s>许愿</s> AI Coding 时希望看到什么，以据此优化自己的行为模式。</p>
+<h1>概要</h1>
+<p>AI Coding的考察一般分为五步：</p>
+<ol>
+<li>观察编码过程----记录后续值得追问的要点</li>
+<li>讲解需求架构----考察拆解/取舍能力</li>
+<li>追问过程决策----考察基础素养</li>
+<li>检验实现细节----如何证明代码符合预期</li>
+<li>深度话题讨论----上线之后怎么办</li>
+</ol>
+<p>整个面试流程，可以明确的是面试官并不在乎AI写的好不好，而是希望借助过程，观测候选人自身是否有良好的思考和判断能力。</p>
+<p>面试官更想看到的，一方面是工程师的基本功(需求拆解/方案设计/边界场景与工程化考量)，另一方面，则是候选人本身和AI协作的能力：如何更好的引导和操控AI、是否会主动高效的验证AI输出，以及如何合理分配人机分工，提高AI产出效率</p>
+<p><img src="http://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ij6xhsvdayj30te0ghapa.jpg" srcset="/img/loading.gif" lazyload alt="努力成为宝可梦训练家吧"></p>
+<h2 id="题目示例-红杉中国笔试原题">题目示例: 红杉中国笔试原题</h2>
+<blockquote>
+<p>Typescript 实现短域名服务<br>
+撰写两个 API 接口</p>
+<p>短域名存储接口：接受长域名信息，返回短域名信息<br>
+短域名读取接口：接受短域名信息，返回长域名信息。</p>
+<p>限制</p>
+<p>短域名长度最大为 8 个字符（不含域名）</p>
+</blockquote>
+<p>本次的样板题目红杉中国的<a href="https://github.com/hongshancapital/interview-assignments/tree/master/backend">TypeScript试题</a>，项目issue里有众多古法编程形成的PR，大家用AI做完后，可以和<a href="https://github.com/hongshancapital/interview-assignments/pulls?q=fullstack">PR提交</a>进行对照，看下AI和人类代码的具体差异，以及差异原因。</p>
+<p><img src="http://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ij6xa352tzj32ii17ce28.jpg" srcset="/img/loading.gif" lazyload alt="红杉面试题-回答合集"></p>
+<h1>面试过程</h1>
+<h2 id="Part-1｜观察编码过程-记录后续值得追问的要点">Part 1｜观察编码过程: 记录后续值得追问的要点</h2>
+<p>考察的第一步是发送题目，然后在过程中记录候选人的亮点疑点，行为细节、思考习惯，作为后续问答环节的提问。</p>
+<p>比如可以重点观察这几个事项</p>
+<ul>
+<li>[ ] 收到问题后，是直接回答，还是先进行需求分析，产出需求文档</li>
+<li>[ ] 面对问题，候选人是否有主动追问具体业务与异常场景(预计访问量、数据是否需要持久化、失败后的处理逻辑)；开发过程中是闷头开发，还是会介绍思路，与面试官不断交流</li>
+<li>[ ] AI宣布完成后，候选人还会检查什么: 是直接提交，还是审阅后进行二次修改</li>
+</ul>
+<h3 id="如果候选人召唤AI该怎么办">如果候选人召唤AI该怎么办</h3>
+<p>我曾经开过这样一个脑洞: 如果我拿到需求后，直接让AI帮我分析待注意事项会怎么样，能否做出满分结果</p>
+<blockquote>
+<ol>
+<li>这个需求是否清晰，在启动开发前，我需要明确哪些内容? 比如需求背景、实际业务场景、预计数据总量、峰值qps、响应时长约束等，以及具体原因。</li>
+<li>这是一道ai coding面试题，我需要注意哪些事项，为什么</li>
+</ol>
+<p>以上内容，请在文档后增加，我会统一评审</p>
+</blockquote>
+<p>答案是并不会，<a href="https://www.zhihu.com/question/2029541889469096343/answer/2031350978847455093">「AI的上限就是使用者认知的上限」</a>。AI还是只能起辅助作用，但如果我们自己对这部分没概念，问都不知道朝哪个方向问，AI也只能做到合格，做不到完美----这也是同样都是用GPT6，我们却不能证明<a href="https://openai.com/zh-Hans-CN/index/navier-stokes-solution/">千禧年数学猜想</a>的原因</p>
+<p>上个问题的AI回复如下，可以看到考虑的方面很全，但还是有几个细节被遗漏</p>
+<ul>
+<li>业务逻辑: 是否考虑到了最长url提交长度，超限时如何返回</li>
+<li>安全逻辑: 短域名地址如何生成。若保存的链接中携带query信息，如何避免在被找到地址生成规律后，被攻击方通过枚举反查出原query中session_id等敏感信息</li>
+<li>成本逻辑: 项目投入精力是否与问题规模相匹配，预计代码复杂度是否与业务规模相匹配<br>
+<s>- 话语描述: 题目声明中使用的是短域名，但被AI统一声明成了短码，会提升理解成本</s></li>
+</ul>
+<blockquote>
+<h3 id="开发前需要确认">开发前需要确认</h3>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>确认项</th>
+<th>为什么需要确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>输入对象与业务场景</td>
+<td>完整 URL 可能包含协议、端口、路径、查询参数和片段。对象是完整 URL 还是纯主机名，直接决定校验方式、存储内容和客户端能否准确还原目标。业务场景则决定是给程序查映射，还是给用户点击跳转。</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>API 契约</td>
+<td>创建时返回短码还是完整短链，查询时接收哪种格式、返回 JSON 还是 HTTP 重定向，都会改变调用方式和验收结果。若题目提供固定路由、字段或错误码，应优先对齐。</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>重复提交、短码冲突和生命周期</td>
+<td>同一长地址重复提交时是否沿用已有短码，决定是否需要对长地址做唯一约束。不同长地址即使生成了相同短码，也必须避免覆盖已有映射。是否过期、删除或回收短码会影响历史链接的行为。</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>存储与交付环境</td>
+<td>是否要求重启后可查询、是否存在多实例写入、评审环境能否启动数据库或安装依赖，会影响存储选型、原子写入方式和评审者能否复现。</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>数据量、流量和性能目标</td>
+<td>累计创建量、同时有效的映射数和保留期影响容量及短码分配策略。读写峰值 QPS 和突发持续时间影响并发及存储设计。如果有时延目标，应分别约定创建与查询的 p95 或 p99，并明确负载条件，否则无法据此验收。</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>服务暴露范围与滥用边界</td>
+<td>公开创建接口和内部调用的约束不同。若短链公开跳转，目标协议、创建权限和限流可能属于核心要求。若是本地演示，可以明确相应功能的范围。</td>
+</tr>
+</tbody>
+</table>
+<h3 id="待确认事项">待确认事项</h3>
+<p>以下建议可按编号直接回复 <code>@todo(codex)</code>。同意默认方案的条目可以合并回复。</p>
+<ol>
+<li>@todo(worker) <strong>术语与使用场景</strong>。题目中的「长域名」是否指可包含路径、查询参数和片段的完整 URL？典型用法是客户端查映射，还是用户点击短链？建议默认接收可解析的绝对 HTTP(S) URL，通过校验后保留原字符串。</li>
+<li>@todo(worker) <strong>接口与短码</strong>。是否已有路由、字段、示例或判题约定？建议默认 <code>POST /links</code> 接收 <code>longUrl</code> 并返回 <code>code</code>，<code>GET /links/:code</code> 返回包含 <code>longUrl</code> 的 JSON。短码仅使用 ASCII 字母和数字，长度为 1 至 8，区分大小写。若需要完整短链，请一并确认对外域名及是否需要浏览器跳转。</li>
+<li>@todo(worker) <strong>重复请求与有效期</strong>。同一个长 URL 重复提交时，是否返回同一个短码？是否需要过期、删除或自定义短码？建议默认同一原始 URL 复用短码，暂不设有效期。同一短码只能对应一个目标，碰撞后重新分配，并发创建时也要守住这条约束。</li>
+<li>@todo(worker) <strong>运行与交付</strong>。面试是否指定 Node.js 版本、框架、存储、测试命令或交付方式？是否要求进程重启后记录仍可查询？建议在重启留存属于验收条件时采用本地持久化，按评审环境选择依赖，并提供可复制的启动、测试和 API 调用命令。</li>
+<li>@todo(worker) <strong>规模与性能</strong>。有没有预计累计创建量、有效映射数、保留期、读写峰值 QPS 或时延要求？是否涉及公网开放或多实例部署？建议在题目未给指标时按单机演示交付，把规模和性能作为设计假设记录，避免把未经测量的性能写成承诺。</li>
+<li>@todo(worker) <strong>面试规则</strong>。是否有时间盒、AI 工具使用规定、现场讲解要求或需要提交的 AI 协作记录？建议按面试方给出的规则交付。若没有额外要求，交付包含两个接口、自动化测试和运行说明，并准备简短说明关键设计取舍。</li>
+</ol>
+</blockquote>
+<p>ok，接下来回到主线，待候选人开发完毕，我们进入第二环节：需求与架构讲解</p>
+<h2 id="Part-2：讲解需求架构-考察拆解-取舍能力">Part 2：讲解需求架构: 考察拆解/取舍能力</h2>
+<h3 id="考察目标">考察目标</h3>
+<p>这一环节考察的是对需求的拆解能力。需要观察候选人对核心功能的拆解是否完善。例如具体执行细节，边界条件，异常处理是否都考虑到位。理想状态是代码复杂度和业务场景相匹配，不多不少，正正好好。</p>
+<p>举例如下</p>
+<h3 id="案例示例">案例示例</h3>
+<blockquote>
+<p>面试官：同学你好，假设我没看过你的代码。你能帮我讲下，从提交一个url到用短码查询，这中间发生了什么吗</p>
+</blockquote>
+<p>答: 面试官你好，这个项目包含2个接口，我将其能力分为三个动作: 确认要保存的url，分配唯一短码，以及通过唯一短码找回它。</p>
+<p>这里的关键点是如何判断是否为同一url，在这里我参考的是新浪和bit.ly的实现方案：系统中只记录协议、域名、路径和query参数，以此作为目标存储值。</p>
+<p>所以，当我们提交<code>https://example.com/docs?id=42#intro</code>时，服务会先校验当前输入是否为合法url，将移除#后的网址作为存储内容，将网址hash结果作为中间key用于比较，最终映射为一个随机短码。若系统中已经存储过对应key，那么返回对应短码，如果没有，则创建新随机数，作为结果返回。</p>
+<p>查询过程与之相反, 对于输入短码，检查服务中是否记录了对应url，记录即返回，没有记录的话返回错误码404。</p>
+<p>作为示例项目，目前为单进程模式，数据以map格式存储于内存中，分别记录<code>url, hash</code>; <code>url+hash, 短码</code>和<code>短码到url</code>三组映射。实际项目可以使用数据库单表存储，只需要为hash、短码列加上索引就能实现快速查询</p>
+<h2 id="Part-3：追问过程决策-考察基础素养">Part 3：追问过程决策: 考察基础素养</h2>
+<h3 id="考察目标-2">考察目标</h3>
+<p>在这一阶段，可以对编码过程中的表现进行提问，观察候选人对ai coding的背景知识储备情况，例如</p>
+<ul>
+<li>思考深度为什么是中等，不是轻度、也不是最高。这中间是否有考量</li>
+</ul>
+<blockquote>
+<p>努力并不会改变模型已知的内容。<br>
+“努力程度”决定了模型在完成提示任务时需要投入多少资源。如果将努力程度设置为最低，模型会尝试用尽可能少的资源来实现提示目标：减少工具调用次数、减少令牌生成次数，以及减少总体工作量。如果将努力程度设置为最高，则表示模型可以并且应该使用完成提示目标所需的所有资源。</p>
+<p>投入程度决定了模型的运行强度，而非其知识储备。你选择的模型决定了你所使用的能力水平。投入程度则表明了你希望该模型发挥多大的作用。<br>
+---- by <a href="https://academy.claude.com/tutorials/choosing-the-right-effort-level-in-claude-code">在 Claude Code 中选择合适的努力程度</a></p>
+</blockquote>
+<ul>
+<li>我注意到你在讨论时，会先尝试让ai检索网络上的最佳实践，并记录到参考文档中作为few-shot。但在面试这种简单场景下感觉并不需要如此复杂，这是为什么</li>
+<li>如果没有ai coding，你会怎么做，怎么安排需求实现过程</li>
+</ul>
+<h3 id="案例示例-2">案例示例</h3>
+<blockquote>
+<p>面试官：我看到你在开始前，先创建plan文件夹，用文件和ai对话，这是为什么</p>
+</blockquote>
+<p><img src="http://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ij7cnt4bzwj31n20ra127.jpg" srcset="/img/loading.gif" lazyload alt="通过文件夹梳理对话记录"></p>
+<p>答: 主要是为了保障最终生成的代码质量，并为后续项目文档生成提供原始记录。</p>
+<p>举个例子，在我们这次任务中，AI生成的需求文档最终有12000字，如果每千字一个评论点的话，意味着每次需要向ai提出12个问题，而这在对话场景下是很难实现的。所以需要使用markdown文档，通过@todo标记注明我们为AI补充的参考信息和疑惑，方便AI识别后回复。</p>
+<p>而且在代码实现中，有价值的是人在决策时的各种权衡点，也是ai所看不到的隐性知识。如果使用对话模式，仓库中只有最终代码，后人没有相关背景信息将很难维护。而通过将讨论文档纳入版本库，后续可以基于这些文档梳理成可读的项目站点，有助于降低交接成本。</p>
+<blockquote>
+<p>面试官：还有一个问题，这样创建文档很消耗时间和精力，成本巨大。这样做值得吗，他的价值在哪里?</p>
+</blockquote>
+<p>答: 和ai的交流属于开发过程中必要的摩擦，AI Coding的目标不是完全替代人类工作，而是替代掉低价值的工作。就当下来说，需求边界、架构选择、设计取舍仍然需要人来介入，而且直接影响最终交付成果。他们不是成本，而是工程本身。</p>
+<p>就这个项目而言，通过编写文档，我可以强迫自己把边界想清楚，也能按阶段对需求进行拆解，避免走回头路。同时因为有了文档，后续每次写代码时都可以将历史记录交给ai，即使更换电脑更换agent工具也不影响上下文，整体看成本更低，所以仍然是值得的。</p>
+<h2 id="Part-4：检验实现细节-如何证明代码符合预期">Part 4：检验实现细节: 如何证明代码符合预期</h2>
+<h3 id="考察目标-3">考察目标</h3>
+<p>该步骤目的在于深挖候选人技术要点，试探其知识边界。可以根据实际需要选择方向进行探索</p>
+<h3 id="案例示例-3">案例示例</h3>
+<blockquote>
+<p>面试官: 我注意到你为了提升性能，将url转为使用固定长度的hash以降低数据库索引查询成本，这个思路很好。但有一个问题，hash是会冲突的，而你在数据库的实现中，只有url、hash、短码这三列，这意味着如果存在冲突，只用hash进行查询，我们无法知道是真的只有一条匹配记录，还是有多个hash冲突的url但只返回了一条。而如果在索引中加上url，又失去了引入hash的意义。你能解释下为什么要这么做吗</p>
+</blockquote>
+<p>答: 如果查询条件是 <code>WHERE hash = $1 LIMIT 1</code>，这个问题确实存在。当A/B两次提交的hash冲突时，A查询时会将B的短码返回回去。</p>
+<p>所以实现中是这样的: hash字段为普通索引，允许一个hash对应多条记录，<code>short_code</code> 为唯一索引，<code>url</code> 保存完整内容。创建记录时，使用两个条件一起进行</p>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs sql"><span class="hljs-keyword">SELECT</span> short_code<br><span class="hljs-keyword">FROM</span> short_links<br><span class="hljs-keyword">WHERE</span> hash <span class="hljs-operator">=</span> $<span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> url <span class="hljs-operator">=</span> $<span class="hljs-number">2</span>;<br></code></pre></td></tr></table></figure>
+<p>这里关键的一点是，<strong>查询条件中用到<code>url</code>，并不意味着索引中也需要包含<code>url</code></strong>。数据库会先用hash索引找到候选行，然后再用url原文做精确比较。由于写入时，hash冲突概率极低，只有不到千万分之一的概率才会走到url匹配，其他时候直接查询索引就可以，据此可以在保障结果正确的前提下优化性能。</p>
+<blockquote>
+<p>面试官：道理上没错。但你准备怎么证明它真的能处理碰撞？</p>
+</blockquote>
+<p>答：我会mock掉hash函数，让请求总是得到同一个 hash。然后依次提交 <strong>A、B、A</strong>：前两次应该拿到不同短码，第三次应该复用 A 的短码。最后再用两个短码反查，确认分别得到 A 和 B。这个用例能直接发现“按 hash 取第一条”的错误，也能发现错把 <code>hash</code> 建成唯一索引的问题。</p>
+<p>这个方案还能进一步优化。在并发场景下，即使select写对，但如果两个请求同时提交A，也可能都会查到0行。所以应该让写入操作通过事务串行执行，写入前每次拿到锁后要重新查重，再决定是否要进行插入。当前只实现了内存版本，数据库测试要到实现落地时再跑</p>
+<h2 id="Part-5：深度话题讨论-上线之后怎么办">Part 5：深度话题讨论: 上线之后怎么办</h2>
+<h3 id="考察目标-4">考察目标</h3>
+<p>面试的最后一部分是对候选人潜力的发掘，所以可以在当前代码片段上进行扩展，看候选人在项目素养的操守</p>
+<h3 id="案例示例-4">案例示例</h3>
+<blockquote>
+<p>面试官：答得不错。但这个项目毕竟是AI生成的，我们假设这份代码中有bug，发布到线上后，用户反馈说出现报错，你准备怎么排查。</p>
+</blockquote>
+<p>答: 首先我会尝试获取背景信息，例如用户uid，访问的服务(创建链接or查询短码)，大概发生的时间点，有这些信息后才能排查。另一方面，我也会看线上监控与日志，确认服务本身是否正常。</p>
+<blockquote>
+<p>面试官：用户名是张三，uid: 112233，在2026-11-19上午创建链接但创建失败，客诉内容只有这些。</p>
+</blockquote>
+<p>答: 我们目前的实现中有相应日志，记录了请求参数，响应状态码、内容与耗时，据此我可以在线上排查这个时间段内是否有失败或者超时记录。如果中间经过公司通用网关，我可以根据uid定位到精确时间点进行准确诊断。看流量是否进入我们的服务、处理流程是否正确，响应是否正常。</p>
+<p>异常一般是两个原因：业务本身异常(例如请求不合理，不是标准url)，环境出现故障。</p>
+<p>如果是业务本身异常，由于日志中记录了请求和响应值，所以可以据此进行确认。</p>
+<p>而对于环境故障，由于项目实现简单，为单进程应用，未涉及数据库和其他依赖，所以问题只可能出现在请求链路和部署链路中。一般是两个原因: 1. 网络转发层异常，用户请求没有进入服务  2.  作为单实例应用，服务本身发生重启，导致期间服务中断。</p>
+<p>不过当前日志中没有记录trace_id和uid信息，这会为排查增加难度。后续会作为meta信息添加到日志输出中，并在错误信息中展示给用户。这样下次客服拿到trace_id，我们就可以直接复查了</p>
+<h1>总结</h1>
+<p>AI时代大模型有点类似哈利波特中的魔杖: 能力无穷但需要正确的prompt(咒语)进行唤醒，虽然表面上人人都能通过许愿搞出一个淘宝，但模型赋能仍然有限，驾驭模型还是需要我们努力提升自身水平</p>
+<p>所以，软件工程还在(<a href="https://www.zhihu.com/question/2058996805182960802/answer/2060670140585399882">知乎-AI 编程时代，被誉为「软件工程圣经」的《人月神话》，有哪些理论过时了</a>)，面试考核仍在。我们仍然需要提升自身素养，才能穿透vibe coding的迷雾，看到真实能力的样子。</p>
+<p>加油吧，训练师！</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E5%B7%A5%E4%BD%9C%E5%88%86%E4%BA%AB/" class="print-no-link">#工作分享</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>ai-coding面试（官）指南</div>
+      <div>https://www.yaozeyuan.online/2026/11/29/2026/11/ai-coding面试（官）指南/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>姚泽源</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月29日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/02/2026/11/%E6%88%AA%E6%AD%A2202610-%E5%8C%97%E4%BA%AC%E5%85%A8%E9%83%A8%E5%B0%8F%E5%8C%BA%E5%88%97%E8%A1%A8/" title="截止202610-北京全部小区列表">
+                        <span class="hidden-mobile">截止202610-北京全部小区列表</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"cb51e467ab7545f311d9","clientSecret":"8712d8263ec17f168dc461ec5ba948d71ea9fb06","repo":"YaoZeyuan.github.io","owner":"YaoZeyuan","admin":["YaoZeyuan"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":false,"createIssueManually":false,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","id":"pageId"},
+          {
+            id: 'b638423343c5d9e2684db7880b88cb30'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/static/js/customer.js"></script>
+<script src="/static/js/md5.min.js"></script>
+<script src="/static/js/gitalk.config.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
