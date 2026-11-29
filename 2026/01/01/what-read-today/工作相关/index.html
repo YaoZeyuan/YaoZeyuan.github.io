@@ -29,7 +29,7 @@
 <meta property="og:description" content="记录每天看到的优秀文章-工作相关">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-01-01T05:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-28T08:00:03.515Z">
+<meta property="article:modified_time" content="2026-11-29T03:04:33.532Z">
 <meta property="article:author" content="姚泽源">
 <meta property="article:tag" content="what-read-today">
 <meta name="twitter:card" content="summary_large_image">
@@ -227,7 +227,7 @@
         <i class="iconfont icon-chart"></i>
         
           <!-- compatible with older versions-->
-          4.3k 字
+          4.4k 字
         
       </span>
     
@@ -239,7 +239,7 @@
         
         
           <!-- compatible with older versions-->
-          36 分钟
+          37 分钟
         
       </span>
     
@@ -296,6 +296,11 @@
 <li><a href="/2024/01/01/what-read-today/2024-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2024-工作相关</a></li>
 <li><a href="/2025/01/01/what-read-today/2025-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2025-工作相关</a></li>
 </ul>
+<h1>2026-11-29</h1>
+<ul>
+<li>deepseek-harness的<code>web-search-deepseek</code>插件实现非常简单，核心就是这段代码：把网页检索请求发给了deepseek服务器，由llm自主调用web_search工具进行检索然后返回</li>
+</ul>
+<figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-keyword">const</span> <span class="hljs-attr">body</span>: <span class="hljs-title class_">DeepSeekSearchLlmRequest</span>[<span class="hljs-string">&#x27;body&#x27;</span>] = &#123;<br>  <span class="hljs-attr">model</span>: options.<span class="hljs-property">model</span>,<br>  <span class="hljs-attr">max_tokens</span>: options.<span class="hljs-property">maxTokens</span>,<br>  <span class="hljs-attr">messages</span>: [&#123;<br>    <span class="hljs-attr">role</span>: <span class="hljs-string">&#x27;user&#x27;</span>,<br>    <span class="hljs-attr">content</span>: [&#123; <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;text&#x27;</span>, <span class="hljs-attr">text</span>: <span class="hljs-string">`Perform a web search for the query: <span class="hljs-subst">$&#123;request.query&#125;</span>`</span> &#125;],<br>  &#125;],<br>  <span class="hljs-attr">tools</span>: [&#123; <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;web_search_20250305&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;web_search&#x27;</span>, <span class="hljs-attr">max_uses</span>: options.<span class="hljs-property">maxUses</span> &#125;],<br>  <span class="hljs-attr">thinking</span>: &#123; <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;disabled&#x27;</span> &#125;,<br>&#125;<br></code></pre></td></tr></table></figure>
 <h1>2026-11-28</h1>
 <ul>
 <li><a href="https://jiaxuanstudio.com/zero-to-one/agent/16-1">agent评测文章汇总</a>
