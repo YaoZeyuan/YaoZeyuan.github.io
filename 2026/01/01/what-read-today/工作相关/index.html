@@ -30,7 +30,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ijnyrk8o8hj31400gxq6c.jpg">
 <meta property="article:published_time" content="2026-01-01T05:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-03T12:35:04.418Z">
+<meta property="article:modified_time" content="2026-12-03T12:49:20.488Z">
 <meta property="article:author" content="姚泽源">
 <meta property="article:tag" content="what-read-today">
 <meta name="twitter:card" content="summary_large_image">
@@ -241,7 +241,7 @@
         <i class="iconfont icon-chart"></i>
         
           <!-- compatible with older versions-->
-          5.4k 字
+          5.8k 字
         
       </span>
     
@@ -253,7 +253,7 @@
         
         
           <!-- compatible with older versions-->
-          45 分钟
+          49 分钟
         
       </span>
     
@@ -352,7 +352,66 @@
 <img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ijnyrk8o8hj31400gxq6c.jpg" srcset="/img/loading.gif" lazyload alt="引导解码器 Guided Decoder 原理讲解"></li>
 </ul>
 </li>
+<li>
+<p><a href="https://mp.weixin.qq.com/s/TLiw8Hit5q7hrn_jAX-xhw">Skill的分类</a></p>
+<ul>
+<li>工具类skill: 读取pdf/excel，随着大模型有了代码能力，该类skill处于消亡状态</li>
+<li>知识类 skill: 为大模型补充上下文。包含大量对解决问题至关重要，但是不存在于互联网上的数据或者信息，比如私密信息（你的用户画像，你的体检报告等等），商业机密信息（工艺数据，供应商信息，私有化协议等）。典型案例如<a href="https://kirigaya.cn/ktools/skillmanager/skill/1777304508345">lark-markdown</a>, 穷举了各种飞书markdown卡片的编写方法</li>
+<li>规则类 Skill: 指导AI遵循工程规范，形如开发准则</li>
+<li>流程策略类 Skill: SOP</li>
+<li>注意：该规则未做到MECE（相互独立、完全穷尽），例如遗漏了创建skill的skill和混合型skill</li>
+<li>如果按MECE，可以按「向Agent补充了那一类信息」进行区分</li>
 </ul>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>定义</th>
+<th>判断标准</th>
+<th>原文对应</th>
+<th>举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>能力型</strong></td>
+<td>补充 Agent 不具备的<strong>执行手段</strong></td>
+<td>是否引入新的可执行能力（脚本、CLI、API 调用）</td>
+<td>工具类</td>
+<td>夸克网盘 skill、浏览器控制 skill</td>
+</tr>
+<tr>
+<td><strong>事实型</strong></td>
+<td>补充 Agent 不知道的<strong>静态事实/数据</strong></td>
+<td>内容是否为可被查询/引用的数据点</td>
+<td>知识类（部分）</td>
+<td>用户画像、供应商信息、工艺参数</td>
+</tr>
+<tr>
+<td><strong>规范型</strong></td>
+<td>补充 Agent 应遵守的<strong>约束/准则</strong></td>
+<td>内容是否为“必须/禁止/应该”的规则</td>
+<td>规则类</td>
+<td>“禁止修改测试文件”</td>
+</tr>
+<tr>
+<td><strong>程序型</strong></td>
+<td>补充 Agent 应遵循的<strong>步骤序列/SOP</strong></td>
+<td>内容是否为有序的操作流程</td>
+<td>流程策略类</td>
+<td>网站搭建流程、上线 SOP</td>
+</tr>
+<tr>
+<td><strong>表达型</strong></td>
+<td>补充 Agent 的<strong>角色、语气、输出格式</strong></td>
+<td>内容是否影响“怎么说”而非“做什么”</td>
+<td>原文未单列（散落在 <a href="http://SOUL.md">SOUL.md</a>）</td>
+<td>人格设定、飞书卡片 markdown 写法</td>
+</tr>
+</tbody>
+</table>
 <h1>2026-12-02</h1>
 <ul>
 <li><a href="https://docs.google.com/document/d/1hf0lKt1NqZoJ8pdXcOgArjJULEgaFw5a/edit">Building Reliable AI Agents with Gemini Neon 4</a>
