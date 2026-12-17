@@ -35,7 +35,7 @@
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ijuq6yi2bej30u0140k3v.jpg">
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ijnyrk8o8hj31400gxq6c.jpg">
 <meta property="article:published_time" content="2026-01-01T05:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-15T04:19:56.183Z">
+<meta property="article:modified_time" content="2026-12-17T05:54:51.685Z">
 <meta property="article:author" content="姚泽源">
 <meta property="article:tag" content="what-read-today">
 <meta name="twitter:card" content="summary_large_image">
@@ -246,7 +246,7 @@
         <i class="iconfont icon-chart"></i>
         
           <!-- compatible with older versions-->
-          6.7k 字
+          7.4k 字
         
       </span>
     
@@ -258,7 +258,7 @@
         
         
           <!-- compatible with older versions-->
-          56 分钟
+          62 分钟
         
       </span>
     
@@ -314,6 +314,59 @@
 <li><a href="/2023/01/01/what-read-today/2023-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2023-工作相关</a></li>
 <li><a href="/2024/01/01/what-read-today/2024-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2024-工作相关</a></li>
 <li><a href="/2025/01/01/what-read-today/2025-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2025-工作相关</a></li>
+</ul>
+<h1>2026-12-17</h1>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/Op2GExZq8lDnkoGWbUfoUA">AI代理的上下文工程：构建Manus的经验教训</a>
+<ul>
+<li>Manus的上下文工程经验总结，在25年7月属于世界先进的存在。其遮蔽的概念已被DeepSeek Harness收录</li>
+<li>文档总结
+<ul>
+<li>围绕缓存命中率设计提示词，尽量保障前缀一致(以充分利用KV-Cache，命中缓存后成本仅有未命中的10%)
+<ul>
+<li>如果<code>JSON.stringify</code>不能保证key值稳定就是谋财害命(误)</li>
+</ul>
+</li>
+<li>生成时遮蔽token选项，只允许LLM从提前拟定的选项中选择，以确保行为可预期(不乱调用tool)</li>
+<li>将文件系统作为上下文扩展，按需读取(以获取尽可能长的记忆空间)</li>
+<li>通过复述（Recitation）操控注意力(构建todo.md以便长期维护。不过由于模型具备了百万上下文，现在看只具有参考价值，我在编码实践中对这部分用的不多)</li>
+<li>AI非常关注样本提示，所以样本会出现固化(例如在经纪人管家中，总是出现<code>播够10分钟</code>)。解决思路是通过引入少量变量(不同序列化模板、替换措辞、插入噪声文本)尝试打破输出模式</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ">RAG-Chunk拆解思路</a>
+<ul>
+<li>对于文本Chunk，目前有三种拆解思路：按固定长度、按特定符号(换行/章节)、按句子相似度阈值</li>
+<li>其中句子相似度阈值思路较好，其假设为如果发生了含义变化，则相似度必然出现跳变。例如LangChain的<code>SemanticChunker</code>。但有个问题：<strong>为什么要按固定阈值</strong>拆分？</li>
+<li>所以文章提通过统计检验的方式，判定变化是否显著。</li>
+<li>问题：<code>在每个候选位置，要回答&quot;这里的相似度下降，能否用'没换话题'解释&quot;</code>
+<ul>
+<li>如果边界两侧的句子来自同一个语义分布，那么相似度下降量期望为0，方差为2σ²(两个独立随机变量之差的方差，等于它们各自方差之和)</li>
+<li>如果假设检验通过，那么没换话题，不需要切分</li>
+<li>如果假设检验未通过，那么发生了话题改变，需要切分</li>
+</ul>
+</li>
+<li>看起来效果很好，后续有时间可以测试下</li>
+</ul>
+</li>
+<li><a href="https://mp.weixin.qq.com/s/wJ6Zk_Wu4O3wcSWs0NnL_w">怎么短平快地把RAG做好：厦门国际银行RAG初赛方案分享</a>
+<ul>
+<li>有具体的RAG过程介绍，以及踩到的坑点(例如当提供的参考超过阈值后，准确率反而下降)</li>
+</ul>
+</li>
+<li><a href="https://mp.weixin.qq.com/s/vEXzxYPp7jPG82DncNr9Xg">重新思考RAG的相关性：相似≠相关</a>
+<ul>
+<li>RAG核心目标是检索相关信息。最早的RAG就是基于关键字匹配的搜索引擎</li>
+<li>纯关键字检索: like %s%</li>
+<li>考虑词频: BM25</li>
+<li>考虑语义: 向量检索/embedding
+<ul>
+<li>考虑效果/场景：benchmark / 召回率</li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 <h1>2026-12-15</h1>
 <ul>
