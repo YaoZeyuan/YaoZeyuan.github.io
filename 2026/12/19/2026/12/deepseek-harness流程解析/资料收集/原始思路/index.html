@@ -28,8 +28,8 @@
 <meta property="og:site_name" content="代号647">
 <meta property="og:description" content="从回车发送到响应，中间发生了什么 DeepSeek Harness解析1️⃣ 大纲 基础原型 Agent 循环 cordis 必要概念 上下文有限 日志系统 客观事实 观测事实 记忆系统 记忆恢复 上下文注入 系统提示词 工具列表 压缩 上下文压缩 现实世界交互 tool plugin调用 RAG 缓存利用 kv cache复用 交互轮次 turn step 数据统计&#x2F;扩展 Harness即系统">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-12-19T05:35:22.817Z">
-<meta property="article:modified_time" content="2026-12-19T05:35:22.817Z">
+<meta property="article:published_time" content="2026-12-19T15:17:27.187Z">
+<meta property="article:modified_time" content="2026-12-19T15:17:27.187Z">
 <meta property="article:author" content="姚泽源">
 <meta name="twitter:card" content="summary_large_image">
   
@@ -225,8 +225,8 @@
     
       <span class="post-meta">
         <i class="iconfont icon-date-fill" aria-hidden="true"></i>
-        <time datetime="2026-12-19 13:35" pubdate>
-          2026年12月19日 下午
+        <time datetime="2026-12-19 23:17" pubdate>
+          2026年12月19日 晚上
         </time>
       </span>
     
@@ -238,7 +238,7 @@
         <i class="iconfont icon-chart"></i>
         
           <!-- compatible with older versions-->
-          2.9k 字
+          5.9k 字
         
       </span>
     
@@ -250,7 +250,7 @@
         
         
           <!-- compatible with older versions-->
-          24 分钟
+          49 分钟
         
       </span>
     
@@ -342,21 +342,21 @@ token输出原理<br>
 概要<br>
 大家好，今天和大家分享Agent开发中的经典问题：「当我们打开DeepSeek Harness，从发送消息到收到回复，这中间发生了什么」<br>
 我们有五层观察视角<br>
-L1 表面现象<br>
+L0 表面现象<br>
 发出消息-收到回复<br>
 属于我们日常使用体验<br>
-L2 略微深入：Agent Loop<br>
+L1 Agent Loop<br>
 DeepSeek Harness/Codex/Claude Code走的实际都是经典的Agent 循环：感知-决策-行动-反馈。用这个模式可以解释几乎所有的Agent流程，但抽象层次还是太高，如果想要细究，必然要走到下一层</p>
-<pre><code class="hljs">			L3 具体执行
+<pre><code class="hljs">			L2 工程机制
 				到这一层就是我们熟悉的Agent 开发环节。日志系统、记忆环节、tool call调用都会出现，也是我们这篇文章重点描述的部分
-			L4 实现细节
-				L3中的每一环节，都可以细化为L4中的具体工程逻辑。例如tool call调用中的RAG检索增强生成，就可以专门写本书。从离线建库到在线检索，哪怕文档切分chunking工程本身都可以发n篇论文。我们会只列索引，但不具体涉及
+			L3 实现细节
+				L2中的每一环节，都可以细化为L3中的具体工程逻辑。例如tool call调用中的RAG检索增强生成，就可以专门写本书。从离线建库到在线检索，哪怕文档切分chunking工程本身都可以发n篇论文。我们会只列索引，但不具体涉及
 					
 					例如孟加拉国研究人员发表在 NeurIPS 2026 的论文：通过统计检验确定切分位置。具体内容可以忽略，大家了解这部分水很深，可做的事情非常多就好
 						https://arxiv.org/abs/2612.17483
 						https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ
-			L5 底层原理
-				L4已经到了最新论文，我们还能再深入吗？
+			L4 底层原理
+				L3已经到了最新论文，我们还能再深入吗？
 </code></pre>
 <p>当然可以，我的朋友<br>
 首先，截止L4，我们都还没涉及DeepSeek Harness的具体源码实现，这块可以深入探索</p>
@@ -368,7 +368,7 @@ DeepSeek Harness/Codex/Claude Code走的实际都是经典的Agent 循环：感�
 <p><a href="https://zgys.cn/portals/outsourcing/demands/detail/1142173275191001088?utm_source=chatgpt.com">https://zgys.cn/portals/outsourcing/demands/detail/1142173275191001088?utm_source=chatgpt.com</a><br>
 埃哲森也是半斤八两</p>
 <p><a href="https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5945193-S2077697_en">https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5945193-S2077697_en</a><br>
-L0：从输入-响应开始<br>
+L0：从表面现象开始<br>
 好，那我们先从第一层视角开始吧。<br>
 在最简单的描述里，一次输入就是<br>
 用户提问----LLM处理----返回响应文本  的过程<br>
@@ -469,7 +469,7 @@ DeepSeek Harness: 已完成，用时 6分56秒<br>
 				如果不出意外的话，我们的分享到这里也就结束了
 				所以，Agent开发就这么简单吗
 				如果我们视角稍微深入下抵达L2层，就会发现：显然不是这样
-	L2：Agent Loop 循环中的具体模块
+	L2 工程机制：Agent Loop 循环中的具体模块
 		引入
 			对于Agent Loop，我们首先会发现一旦实践起来会有各种问题，比如
 				LLM怎么知道自己是谁，怎么知道当前有哪些工具?
@@ -506,17 +506,18 @@ DeepSeek Harness: 已完成，用时 6分56秒<br>
 				工具服务
 				插件体系
 			我们借助这次模拟对话，进行梳理
-		基础前提
-			无状态模式
-				大模型是一个智商认知极高，但记忆空间有限的失忆症患者
-					我们的所有工作，都是围绕这个限制进行
-						模型每次启动都会失去对之前的所有记忆
-						模型每次阅读，最多能读取1M内容
-							而且存在上下文腐化现象：随长度增加，模型能力会有明显下降。经验上以40%为阈值
-								Claude文档  https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows#how-the-context-window-works
-								演讲分享
-									https://austery.github.io/content/notes/rmvDxxNubIg/?utm_source=chatgpt.com#:~:text=%E4%BD%86%E6%88%91%E4%BB%AC%E8%BF%99%E9%87%8C%E4%BB%A5Claude%20Code%E4%B8%BA%E4%BE%8B%E3%80%82%E5%A4%A7%E7%BA%A6%E5%9C%A840%25%E7%9A%84%E7%95%8C%E9%99%90
-									另一个同类分享
+		日志: 事件溯源系统
+			基础前提
+				无状态模式
+					大模型是一个智商认知极高，但记忆空间有限的失忆症患者
+						我们的所有工作，都是围绕这个限制进行
+							模型每次启动都会失去对之前的所有记忆
+							模型每次阅读，最多能读取1M内容
+								而且存在上下文腐化现象：随长度增加，模型能力会有明显下降。经验上以40%为阈值
+									Claude文档  https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows#how-the-context-window-works
+									演讲分享
+										https://austery.github.io/content/notes/rmvDxxNubIg/?utm_source=chatgpt.com#:~:text=%E4%BD%86%E6%88%91%E4%BB%AC%E8%BF%99%E9%87%8C%E4%BB%A5Claude%20Code%E4%B8%BA%E4%BE%8B%E3%80%82%E5%A4%A7%E7%BA%A6%E5%9C%A840%25%E7%9A%84%E7%95%8C%E9%99%90
+										另一个同类分享
 </code></pre>
 <p><a href="https://levix.substack.com/i/174495585/%E5%BD%93%E5%89%8D%E5%AE%9E%E9%99%85%E5%8F%AF%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%8A%80%E6%9C%AF%E8%BE%B9%E7%95%8C">https://levix.substack.com/i/174495585/当前实际可实现的技术边界</a><br>
 但在模型能力内，能力确实优秀<br>
@@ -526,23 +527,431 @@ Qwen3-30B-A3B-Instruct-2507    Qwen3.6-35B-A3B    DeepSeek-V4-Flash-0731</p>
 <p>bad case 数： 69  / 52 / 30<br>
 逻辑错误数：16 /   8 / 5</p>
 <pre><code class="hljs">使用1000个uid的真实数据作为输入，校验输出内容是否符合规范要求
-		日志系统：何为事实
 			所以，对Harness来说，最重要的事是：在模型有限的上下文空间里，向其展示足够决策的信息，以让模型生成行动
 				也就是，何为事实
-			DeepSeek Harness采用了双线叙事方式
-				对整个系统，记录完整日志
-					输入/输出/操作
-						可以认为是起居注，事无详略，完整记录
-				对于Agent，基于完整行为记录，展示封装后的信息
-					可以认为是历史书
-						(部分)隐藏细节，只展示必要内容
-					日志概念
-						轮次（Turn）、调用(Step)、子调用
-					类别概念
-						用户、模型、工具
-	飞轮成型
-	那些没有提到的事
+			日志系统目标（互相矛盾）
+				记录历史：完整记录Agent的行为，方便后续排查、回放、恢复会话
+				构建上下文：当下次请求大模型时，提供必要的历史消息
+					我们希望有这么一套方案
+						即能改变 Agent 下一次看到什么，又能保留 Agent 上一次看到了什么
+			具体实现
+ | 官方术语          | 中文理解       | 用途                                                     |
+ | ----------------- | -------------- | -------------------------------------------------------- |
+ | Session Event Log | 会话事件日志   | 记录发生过什么                                           |
+ | Session Surface   | 会话的有序投影 | 记录当前应该使用哪些事件构建模型历史，以及它们的排列顺序 |
+					涉及概念
+						Event Log  =&gt;  完整的历史档案
+						Surface  =&gt; 从历史档案中选取内容、确定阅读顺序的目录
+						Messages  =&gt;  相当于根据目录取出原文，整理后得到的，实际交付给LLM的正文
+					图解
+						flowchart TD
+A[&quot;Session Event Log&lt;br/&gt;完整会话事件日志&quot;]
+
+A --&gt; B[&quot;SurfaceManager&lt;br/&gt;维护事件编号及其顺序&quot;]
+
+B --&gt; C[&quot;Session Surface&lt;br/&gt;[7, 8, 9, 10, 11, 19, 21]&quot;]
+
+C --&gt; D[&quot;deriveMessages()&lt;br/&gt;根据编号读取对应事件&quot;]
+
+A -.-&gt;|提供原始事件内容| D
+
+D --&gt; E[&quot;Message[]&lt;br/&gt;模型历史消息&quot;]
+
+E --&gt; F[&quot;组装模型请求&quot;]
+
+G[&quot;模型配置、工具定义等&quot;] --&gt; F
+
+F --&gt; H[&quot;LLM API&quot;]
+							
+				举例说明：以开始的对话为例
+					(本篇不介绍会话压缩，后续单起一篇文章来讲)
+					第一轮对话: 原始日志
+						
+						首先，固定注入
+							系统提示词
+								人格设定
+									You are an AI agent powered by DeepSeek Harness.
 </code></pre>
+<p>You are a coding agent powered by the deepseek-flash model.<br>
+<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/system-prompt/README.zh.md#harness-%E8%BA%AB%E4%BB%BD">https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/system-prompt/README.zh.md#harness-身份</a><br>
+工具列表<br>
+子主题1<br>
+<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/system-prompt/README.zh.md#%E5%B7%A5%E5%85%B7-schema">https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/system-prompt/README.zh.md#工具-schema</a><br>
+接着是用户提问<br>
+我想了解deepseek-harness是怎么管理上下文的，这块有人做过解析吗，我看下他们写的博客文章？</p>
+<p>我本地也有dsh的源码，  D:\win_www\find-job\deepseek-harness，你也可以参考<br>
+接下来是系统自动注入的三项提示<system-reminder>，分别是<br>
+运行环境信息<br>
+Skill 列表<br>
+当前时间信息<br>
+{<br>
+“kind”: “time-context”,<br>
+“form”: “snapshot”,<br>
+“sections”: [<br>
+{<br>
+“name”: “time-context”,<br>
+“text”: “Time sampled while preparing turn 1, step 1: 2026-11-29T15:29:42+08:00[Asia/Shanghai]\nBrowser time zone for this request: Asia/Shanghai. Interpret otherwise-unqualified dates and times in this zone.\nElapsed since the preceding model-visible message: unavailable.”<br>
+}<br>
+]<br>
+}<br>
+然后启动LLM，第一轮返回一段思考文本和3个工具调用，分别是</p>
+<pre><code class="hljs">							【skill调用】阅读dsh-doc
+							【tool调用】web_search
+								&quot;deepseek-harness 上下文管理 解析&quot;, &quot;DeepSeek Harness context management blog&quot;, &quot;deepseek harness 压缩 compaction 上下文&quot;
+							【tool调用】执行powershell命令
+								{
+</code></pre>
+<p>command:“Get-ChildItem -Force D:\win_www\find-job\deepseek-harness | Select-Object Mode,Name; echo “—”; Get-ChildItem D:\win_www\find-job\deepseek-harness\packages -ErrorAction SilentlyContinue | Select-Object Name”,<br>
+description:“List local DSH repo top level”<br>
+}</p>
+<pre><code class="hljs">								查阅本地源码目录
+						接下来是21个步骤，35次工具调用……
+						子主题7
+					第一轮对话: Surface生成
+						第一轮对话
+    |  seq | 事件类型        | 含义                 | 进入 Surface |
+    | ---: | --------------- | -------------------- | :----------: |
+    |    3 | inbox/enqueue   | 用户消息进入队列     |      ❌       |
+    |    4 | turn/start      | 轮次开始             |      ❌       |
+    |    5 | 收件箱消费事件  | 消费用户输入         |      ❌       |
+    |    6 | step/start      | 步骤开始             |      ❌       |
+    |    7 | system/message  | 系统提示词           |      ✅       |
+    |    8 | user/message    | 你的原始问题         |      ✅       |
+    |    9 | user/message    | 运行环境信息         |      ✅       |
+    |   10 | user/message    | Skill 列表           |      ✅       |
+    |   11 | user/message    | 时间信息             |      ✅       |
+    |   12 | request/header  | 模型配置、工具定义等 |      ❌       |
+    |   13 | request/context | 上下文窗口信息       |      ❌       |
+								surface状态：[7, 8, 9, 10, 11]
+						决定调用skill、web_search、pwsh三个工具后
+    |  seq | 事件类型          | 含义                           | 进入 Surface |
+    | ---: | ----------------- | ------------------------------ | :----------: |
+    |   19 | assistant/message | 模型回复，包含三个工具调用请求 |      ✅       |
+    |   20 | tool/call         | 执行 skill                     |      ❌       |
+    |   21 | tool/result       | skill 执行结果                 |      ✅       |
+    |   22 | tool/call         | 执行 web_search                |      ❌       |
+    |   26 | tool/result       | web_search 执行结果            |      ✅       |
+    |   27 | tool/call         | 执行 pwsh                      |      ❌       |
+    |   30 | tool/result       | pwsh 执行失败的结果            |      ✅       |
+    |   31 | step/end          | 当前步骤结束                   |      ❌       |
+    |   32 | step/start        | 下一个步骤开始                 |      ❌       |
+								surface变为 [7, 8, 9, 10, 11, 19, 21, 26, 30]
+						surface状态
+							flowchart LR
+subgraph LOG[&quot;Event Log（节选）&quot;]
+    direction TB
+    A[&quot;7 系统提示词&quot;]
+    B[&quot;8 用户问题&quot;]
+    C[&quot;9～11 环境上下文&quot;]
+    D[&quot;12 请求配置&quot;]
+    E[&quot;19 模型回复&quot;]
+    F[&quot;20 工具调用&quot;]
+    G[&quot;21 工具结果&quot;]
+    H[&quot;22 工具调用&quot;]
+    I[&quot;26 工具结果&quot;]
+    J[&quot;27 工具调用&quot;]
+    K[&quot;30 工具结果&quot;]
+    L[&quot;31 Step 结束&quot;]
+end
+
+subgraph SUR[&quot;Surface&quot;]
+    direction TB
+    S1[&quot;7&quot;]
+    S2[&quot;8&quot;]
+    S3[&quot;9、10、11&quot;]
+    S4[&quot;19&quot;]
+    S5[&quot;21&quot;]
+    S6[&quot;26&quot;]
+    S7[&quot;30&quot;]
+end
+
+A --&gt; S1
+B --&gt; S2
+C --&gt; S3
+E --&gt; S4
+G --&gt; S5
+I --&gt; S6
+K --&gt; S7
+
+style D fill:#eeeeee,color:#666
+style F fill:#eeeeee,color:#666
+style H fill:#eeeeee,color:#666
+style J fill:#eeeeee,color:#666
+style L fill:#eeeeee,color:#666
+								
+						如果不发生压缩/事实重建的话，那么当前surface只要通过filter过滤就能完成
+							
+							const surface = events.filter(event =&gt; {
+return [
+    'system/message',
+    'developer/message',
+    'user/message',
+    'assistant/message',
+    'tool/result'
+].includes(event.type)
+</code></pre>
+<p>})<br>
+但考虑到压缩后，就会出现这样的神奇场景<br>
+假设当前有1~7号事件，需要对1~5触发压缩----记为8号<br>
+那么8号事件作为1~5的总结，需要出现在6/7号之前</p>
+<p>非常合理，但按顺序执行的filter就没法用了<br>
+flowchart TB<br>
+subgraph BEFORE[“压缩前的 Surface”]<br>
+direction LR<br>
+A1[“1 系统提示词”] --&gt; A2[“2 用户 A”]<br>
+A2 --&gt; A3[“3 回答 A”]<br>
+A3 --&gt; A4[“4 用户 B”]<br>
+A4 --&gt; A5[“5 回答 B”]<br>
+A5 --&gt; A6[“6 用户 C”]<br>
+A6 --&gt; A7[“7 回答 C”]<br>
+end</p>
+<pre><code class="hljs">subgraph AFTER[&quot;压缩后的 Surface&quot;]
+    direction LR
+    B1[&quot;1 系统提示词&quot;] --&gt; B8[&quot;8 历史摘要&quot;]
+    B8 --&gt; B6[&quot;6 用户 C&quot;]
+    B6 --&gt; B7[&quot;7 回答 C&quot;]
+end
+
+A2 -.-&gt; B8
+A3 -.-&gt; B8
+A4 -.-&gt; B8
+A5 -.-&gt; B8
+
+style A2 fill:#ffdddd,color:#333
+style A3 fill:#ffdddd,color:#333
+style A4 fill:#ffdddd,color:#333
+style A5 fill:#ffdddd,color:#333
+style B8 fill:#c8f5cf,color:#333
+										
+						所以DSH设计了两个字段
+							surfaceOp
+								决定当前事件应该如何进入 Surface，只有两个操作：'append' 与 {
+    op: 'replace'
+    startSeq: SessionSeq
+    endSeq: SessionSeq
+}
+									解释
+										要么Append到最后
+										要么将start/end之间替换为当前值
+									实际对应的就是push和splice
+										if (plan?.kind === 'append') {
+</code></pre>
+<p>state.nodes.push(plan.seq)<br>
+} else if (plan?.kind === ‘replace’) {<br>
+state.nodes.splice(<br>
+plan.startIdx,<br>
+plan.endIdx - plan.startIdx + 1,<br>
+plan.seq<br>
+)<br>
+state.replaceGeneration += 1<br>
+state.contentGeneration += 1<br>
+}</p>
+<pre><code class="hljs">												https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/session-store/src/surface.ts#L247
+										注：知名的小程序转换框架Taro，也是基于这个原理，用 React Reconciler 做中转监听虚拟dom变更，将操作翻译成push和splice从而在各小程序平台上运行
+											https://docs.taro.zone/docs/platform-plugin/reconciler
+											笔者之前也做过类似的尝试
+												https://www.yaozeyuan.online/2021/11/08/2021/11/03-%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9E%B6%E6%9E%84%E5%AE%9E%E7%8E%B0%E4%B8%AD%E7%9A%84%E5%85%B3%E9%94%AE%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/03-%E5%B0%8F%E7%A8%8B%E5%BA%8F%E6%9E%B6%E6%9E%84%E5%AE%9E%E7%8E%B0%E4%B8%AD%E7%9A%84%E5%85%B3%E9%94%AE%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/#%E7%AC%AC%E4%B8%89%E5%B1%82%E6%80%9D%E8%80%83-%E7%9B%B4%E6%8E%A5%E4%BD%BF%E7%94%A8-React-%E4%BD%9C%E4%B8%BA%E5%B0%8F%E7%A8%8B%E5%BA%8F%E7%95%8C%E9%9D%A2%E5%B1%95%E7%A4%BA%E6%96%B9%E6%A1%88
+												微信公众号版本
+													https://mp.weixin.qq.com/s/P-djmkyB7urFjjUQQyvf0A
+							sourceEventSeqs
+								记录当前事件的数据来源
+									工具执行结果
+										{
+&quot;seq&quot;: 21,
+&quot;type&quot;: &quot;tool/result&quot;,
+&quot;surfaceOp&quot;: &quot;append&quot;,
+&quot;sourceEventSeqs&quot;: [20]
+</code></pre>
+<p>}<br>
+表示事件 21 是执行事件 20 对应的工具调用产生的结果<br>
+压缩摘要<br>
+{<br>
+“seq”: 8,<br>
+“type”: “user/message”,<br>
+“surfaceOp”: {<br>
+“op”: “replace”,<br>
+“startSeq”: 2,<br>
+“endSeq”: 5<br>
+},<br>
+“sourceEventSeqs”: [2, 3, 4, 5]<br>
+}<br>
+表示这条摘要引用了哪些历史事件<br>
+效果<br>
+压缩过程示例<br>
+压缩前<br>
+|  seq | 事件类型           | 含义                                  |<br>
+| —: | ------------------ | ------------------------------------- |<br>
+|  598 | command/run        | 执行 /compact                         |<br>
+|  599 | compaction/start   | 压缩开始                              |<br>
+|  601 | compaction/summary | 记录生成的摘要、用量和压缩范围等      |<br>
+|  602 | user/message       | 生成携带摘要的消息，执行 Surface 替换 |<br>
+|  603 | compaction/end     | 压缩结束                              |<br>
+压缩后<br>
+|  seq | 内容                     |<br>
+| —: | ------------------------ |<br>
+|    7 | 系统提示词               |<br>
+|  602 | 压缩后的历史摘要消息     |<br>
+|  594 | 上一轮保留下来的模型回复 |<br>
+过程图<br>
+flowchart TD<br>
+A[“压缩前 Surface<br/>126 个节点”]</p>
+<pre><code class="hljs">A --&gt; B[&quot;7&lt;br/&gt;系统提示词&quot;]
+A --&gt; C[&quot;8 ～ 590&lt;br/&gt;124 个历史消息节点&quot;]
+A --&gt; D[&quot;594&lt;br/&gt;最后一次模型回复&quot;]
+
+C --&gt; E[&quot;调用模型生成摘要&quot;]
+E --&gt; F[&quot;601 compaction/summary&lt;br/&gt;保存压缩记录&quot;]
+F --&gt; G[&quot;602 user/message&lt;br/&gt;执行 replace&quot;]
+
+B --&gt; H[&quot;压缩后 Surface&lt;br/&gt;[7, 602, 594]&quot;]
+G --&gt; H
+D --&gt; H
+
+H --&gt; I[&quot;下一次模型请求&quot;]
+
+style C fill:#ffdddd,color:#333
+style G fill:#c8f5cf,color:#333
+style H fill:#cce5ff,color:#333
+										
+						DSH重启后，可以根据原始日志，重建出surface
+</code></pre>
+<p>只要事件日志相同，就可以建出相同的 Surface 顺序<br>
+// 简化后的重建逻辑<br>
+const surface = []</p>
+<p>for (const event of eventLog) {<br>
+const operation = event.surfaceOp</p>
+<pre><code class="hljs">if (!operation) {
+    continue
+}
+
+if (operation === 'append') {
+    surface.push(event.seq)
+}
+
+if (operation.op === 'replace') {
+    const start = surface.indexOf(operation.startSeq)
+    const end = surface.indexOf(operation.endSeq)
+
+    surface.splice(start, end - start + 1, event.seq)
+}
+</code></pre>
+<p>}<br>
+flowchart TD<br>
+A[“Agent Loop<br/>正常对话”] --&gt;|append| D<br>
+B[“Compaction<br/>上下文压缩”] --&gt;|replace| D<br>
+C[“Tool Result Pruner<br/>工具结果裁剪”] --&gt;|replace| D</p>
+<pre><code class="hljs">D[&quot;Session Event Log&lt;br/&gt;持久化事件及操作&quot;]
+
+D --&gt; E[&quot;SurfaceManager&quot;]
+
+E --&gt; F[&quot;Session Surface&lt;br/&gt;当前有效的消息顺序&quot;]
+
+F --&gt; G[&quot;deriveMessages()&quot;]
+
+G --&gt; H[&quot;Message[]&quot;]
+
+H --&gt; I[&quot;组装下一次模型请求&quot;]
+								
+			参考文档
+				官方（AI生成，看不下去）
+					Agent Note: 会话 surface：事件日志上的有序投影
+						https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/archived/architecture/2026-06-18-session-surface.zh.md
+					Agent Note: 每个 LLM 请求都可从会话日志重建
+						https://github.com/deepseek-ai/deepseek-harness/blob/master/.agents/notes/implemented/architecture/2026-07-05-reconstructable-requests.zh.md
+				社区(也是ai生成，但能看一点)
+					https://github.com/Ai01/deepseek-harness-architecture/blob/main/03-session-log.md
+				压缩代码
+					实际就这一段
+						https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/src/summarizer.ts#L35
+						
+							const messages = [
+systemPrompt,
+...需要压缩的历史消息,
+{
+    role: 'user',
+    content: '请将上述对话整理成结构化摘要……'
+}
+</code></pre>
+<p>]</p>
+<p>const summary = await llm.generate({<br>
+messages,<br>
+tools: 原来的工具定义<br>
+})<br>
+你现在充当这个 AI 编程助手的压缩引擎（compaction engine）。请把「上方」的对话压缩成一个结构化检查点（checkpoint），使另一个模型能够在零关键上下文损失的情况下继续这项工作。</p>
+<p>严格按下面的 Markdown 结构输出：保留每一个小节，顺序不变。使用简练的要点（bullets），不要使用散文段落。空的小节写 “(none)”——绝不丢弃任何一个小节。</p>
+<h2 id="Primary-Request-and-Intent">Primary Request and Intent</h2>
+<ul>
+<li>[用户的原始目标与演变中的目标；在措辞本身重要的地方逐字引用]</li>
+</ul>
+<h2 id="Key-Technical-Concepts">Key Technical Concepts</h2>
+<ul>
+<li>[涉及的技术、框架、模式与约定]</li>
+</ul>
+<h2 id="Files-and-Code">Files and Code</h2>
+<ul>
+<li>[精确路径：为什么重要、关键变更或代码片段]</li>
+</ul>
+<h2 id="Errors-and-Fixes">Errors and Fixes</h2>
+<ul>
+<li>[错误：如何解决的，以及任何相关的用户反馈]</li>
+</ul>
+<h2 id="Pending-Jobs">Pending Jobs</h2>
+<ul>
+<li>[明确要求但尚未完成的工作]</li>
+</ul>
+<h2 id="Current-Work">Current Work</h2>
+<ul>
+<li>[此检查点时刻正在进行的确切工作]</li>
+</ul>
+<h2 id="Next-Step">Next Step</h2>
+<ul>
+<li>[与最近一次请求直接一致的单一下一步行动，或 “(none)”]</li>
+</ul>
+<h2 id="Critical-Context">Critical Context</h2>
+<ul>
+<li>[决策及其理由、约束、用户偏好、未决问题、继续工作所需的数据]</li>
+</ul>
+<p>规则：</p>
+<ul>
+<li>撰写简洁的英文工程文体。保留精确的文件路径、命令、错误字符串、标识符、数值、函数签名和语法片段。</li>
+<li>忠实地记录用户反馈与明确指令，尤其是纠正性的内容。</li>
+<li>不要提及本次总结请求，也不要提及上下文已被压缩。</li>
+<li>只输出检查点文本：不要调用任何工具，也不要采取任何其他行动。</li>
+<li>如果对话中已经包含 <compacted-summary> 块，那是一个「先前检查点」。不要逐字向前复制它：保留仍然成立的事实，丢弃已过时的内容，并把更新的信息合并进同一结构下的单一汇总摘要。<br>
+中文翻译来自  <a href="https://lucky2024-pllove.github.io/deepseek-harness-learning/prompts/04-long/compaction_compaction-basic_compaction-instruction_prompt_zh">https://lucky2024-pllove.github.io/deepseek-harness-learning/prompts/04-long/compaction_compaction-basic_compaction-instruction_prompt_zh</a><br>
+事件日志保存变化的过程。</li>
+</ul>
+<p>Surface 决定特定时间点的消息历史。</p>
+<p>请求重建让我们能够站在过去的时间点，重新观察当时的模型输入。<br>
+工具: 连接现实世界<br>
+子主题2<br>
+工具搜索工具<br>
+claude code实现<br>
+<a href="https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/tool-search-tool">https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/tool-search-tool</a><br>
+codex实现<br>
+<a href="https://developers.openai.com/api/docs/guides/tools-tool-search">https://developers.openai.com/api/docs/guides/tools-tool-search</a><br>
+工具搜索prompt<br>
+<a href="https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/tool_search_spec.rs?utm_source=chatgpt.com">https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/tool_search_spec.rs?utm_source=chatgpt.com</a><br>
+工具搜索源码<br>
+<a href="https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/tool_search.rs?utm_source=chatgpt.com">https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/tool_search.rs?utm_source=chatgpt.com</a><br>
+DeepSeek harness的实现<br>
+<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD%E5%B7%A5%E5%85%B7">https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#按需加载工具</a><br>
+deepseek 的模型api支持<br>
+<a href="https://api-docs.deepseek.com/zh-cn/guides/tool_calls/?utm_source=chatgpt.com#deferred-tool-loading">https://api-docs.deepseek.com/zh-cn/guides/tool_calls/?utm_source=chatgpt.com#deferred-tool-loading</a><br>
+实现原理<br>
+正则匹配<br>
+bm25<br>
+或者自定义实现方案<br>
+Cordis 插件: Harness的操作系统<br>
+L3 实现细节<br>
+L4 底层原理: 那些没有提到的事<br>
+参考资料<br>
+DeepSeek Harness 术语表<br>
+<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/glossary.zh.md">https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/glossary.zh.md</a><br>
+Turn</p>
+<p>Step</p>
+<p>Tool Call</p>
+<p>Programmatic  Tool Call</p>
 
                 
               </div>
@@ -605,18 +1014,12 @@ Qwen3-30B-A3B-Instruct-2507    Qwen3.6-35B-A3B    DeepSeek-V4-Flash-0731</p>
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/12/19/2026/12/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/%E5%AF%B9%E8%AF%9D%E6%96%87%E7%A8%BF/%E7%AC%AC2%E8%BD%AE%E5%AF%B9%E8%AF%9D/" title="">
-                        <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile"></span>
-                        <span class="visible-mobile">上一篇</span>
-                      </a>
-                    
                   </article>
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/12/14/2026/12/%E5%9C%A8DeepSeek%20Harness%E9%87%8C%E5%A4%87%E4%BB%BD%E5%BE%AE%E5%8D%9A----GPT-6.3%E8%AE%B8%E6%84%BF%E8%AE%B0/" title="在DeepSeek Harness里备份微博----GPT-6.3许愿记">
-                        <span class="hidden-mobile">在DeepSeek Harness里备份微博----GPT-6.3许愿记</span>
+                      <a href="/2026/12/19/2026/12/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/%E5%AF%B9%E8%AF%9D%E6%96%87%E7%A8%BF/%E7%AC%AC2%E8%BD%AE%E5%AF%B9%E8%AF%9D/" title="">
+                        <span class="hidden-mobile"></span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>
