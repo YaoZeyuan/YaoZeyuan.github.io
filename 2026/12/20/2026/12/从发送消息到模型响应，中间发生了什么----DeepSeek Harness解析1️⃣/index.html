@@ -28,74 +28,74 @@
 <meta property="og:site_name" content="代号647">
 <meta property="og:description" content="大家好，今天和大家分享一个Agent开发中的经典问题：「打开DeepSeek Harness，当我们从发送消息到收到回复，这中间发生了什么」 查看交互版 PPT">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-01.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-02.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-03.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-04.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-05.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-06.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-07.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-08.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-09.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-10.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-11.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-12.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-13.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-14.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-15.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-16.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-17.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-18.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-19.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-20.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-21.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-22.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-23.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-24.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-25.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-26.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-27.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-28.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-29.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-30.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-31.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-32.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-33.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-34.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-35.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-36.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-37.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-38.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-39.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-40.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-41.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-42.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-43.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-44.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-45.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-46.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-47.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-48.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-49.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-50.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-51.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-52.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-53.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-54.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-55.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-56.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-57.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-58.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-59.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-60.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-61.png">
-<meta property="og:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-62.png">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmw43baj31hc0u0ws3.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmw9x27j31hc0u048n.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmwfhvgj31hc0u0gua.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmwnazaj31hc0u04c3.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmwwpdtj31hc0u0dkn.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmx930jj31hc0u07kn.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmxfr9bj31hc0u0k7y.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmxlnifj31hc0u0qb5.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmxsltsj31hc0u0wlo.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmxzm5wj31hc0u0qh0.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmyabo7j31hc0u0tiz.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmyiafzj31hc0u0qlh.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmyp1igj31hc0u0wue.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmyugyqj31hc0u0n4l.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmz2ohyj31hc0u0wq6.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmzb9ntj31hc0u0n7d.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmzihplj31hc0u0n45.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmzpcevj31hc0u07ie.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmzzzhkj31hc0u0gxr.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn06womj31hc0u079u.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn0bz0vj31hc0u0qe8.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn0kt8ij31hc0u0tjb.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn0qiw8j31hc0u0gx6.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn0x1eej31hc0u0wzw.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn16k22j31hc0u0dr4.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1ce5ij31hc0u0nb7.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1km9uj31hc0u0dpp.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1rh7wj31hc0u0ao4.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1xd41j31hc0u0tof.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn25rrqj31hc0u07ek.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn2pjzqj31hc0u0gvl.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn2wd1cj31hc0u0dra.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn32h76j31hc0u0n7y.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3bfnwj31hc0u0qc2.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3id7vj31hc0u04bz.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn3o7r1j31hc0u0tm3.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3ydxqj31hc0u0dud.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn455wsj31hc0u0n8d.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn4ca7sj31hc0u0woc.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn4m1jjj31hc0u0qc2.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn4tco4j31hc0u0tkc.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn53xw3j31hc0u0151.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn5b6m0j31hc0u0n5e.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn5hqz2j31hc0u013j.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn5npvsj31hc0u0ti6.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn5vg1hj31hc0u0n8s.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn67qp3j31hc0u0aji.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn6fkd6j31hc0u0qgl.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn6sf58j31hc0u0grs.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn70iyfj31hc0u0k3f.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn76b1jj31hc0u0q9y.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn7f47dj31hc0u0wu5.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn7mrb1j31hc0u0n5w.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn80m8hj31hc0u0dt1.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn89g3vj31hc0u0gv6.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn8or42j31hc0u0ah9.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn8zqz9j31hc0u0k6z.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn9eozjj31hc0u0dqp.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn9nlhij31hc0u07ek.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn9vk8zj31hc0u0wyx.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fna2hodj31hc0u0gz0.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fnad4z6j31hc0u00z7.jpg">
 <meta property="article:published_time" content="2026-12-20T13:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-20T08:33:15.299Z">
+<meta property="article:modified_time" content="2026-12-20T09:02:13.724Z">
 <meta property="article:author" content="姚泽源">
 <meta property="article:tag" content="DSH解析">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://www.yaozeyuan.online/2026/12/20/2026/12/%E4%BB%8E%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF%E5%88%B0%E6%A8%A1%E5%9E%8B%E5%93%8D%E5%BA%94%EF%BC%8C%E4%B8%AD%E9%97%B4%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88----DeepSeek%20Harness%E8%A7%A3%E6%9E%901%EF%B8%8F%E2%83%A3/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-01.png">
+<meta name="twitter:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmw43baj31hc0u0ws3.jpg">
   
   
   
@@ -302,7 +302,7 @@
         <i class="iconfont icon-chart"></i>
         
           <!-- compatible with older versions-->
-          7k 字
+          5.9k 字
         
       </span>
     
@@ -314,7 +314,7 @@
         
         
           <!-- compatible with older versions-->
-          59 分钟
+          50 分钟
         
       </span>
     
@@ -356,24 +356,22 @@
             
               <div class="markdown-body">
                 
-                <p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-01.png" srcset="/img/loading.gif" lazyload alt="第 01 页 · 从敲下回车到Agent响应，中间发生了什么"></p>
+                <p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmw43baj31hc0u0ws3.jpg" srcset="/img/loading.gif" lazyload alt="第 01 页 · 从敲下回车到Agent响应，中间发生了什么"></p>
 <p>大家好，今天和大家分享一个Agent开发中的经典问题：「打开DeepSeek Harness，当我们从发送消息到收到回复，这中间发生了什么」</p>
 <p><a href="/ppt-share/deepseek-harness-01/#/1">查看交互版 PPT</a></p>
 <span id="more"></span>
 <h2 id="五层视角">五层视角</h2>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-02.png" srcset="/img/loading.gif" lazyload alt="第 02 页 · 五层视角"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmw9x27j31hc0u048n.jpg" srcset="/img/loading.gif" lazyload alt="第 02 页 · 五层视角"></p>
 <p>对这个问题我们有五层观察视角</p>
 <p>最直观的是 L0 表面现象。发出消息-模型处理-收到回复，也是我们的日常使用体验</p>
 <p>往下一层 则是 L1 Agent Loop。经典的Agent 循环：感知-决策-行动-反馈。这个模型几乎可以解释所有的Agent流程，但抽象层次还是太高，如果想要细究，必然要走到下一层</p>
 <p>L2 是工程机制，也是是我们熟悉的Agent 开发环节。日志系统、tool call调用都会出现，也是我们这次重点描述的部分</p>
 <p>L3 是实现细节，L2中的每一个环节，都可以细化为L3中的具体工程实践，我们会在后续详细讲解</p>
 <p>L4 则是底层原理，是支配L0~L3的根本规律</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-03.png" srcset="/img/loading.gif" lazyload alt="第 03 页 · L3 实现细节示例：RAG"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmwfhvgj31hc0u0gua.jpg" srcset="/img/loading.gif" lazyload alt="第 03 页 · L3 实现细节示例：RAG"></p>
 <p>举个例子，RAG 属于 L2 工具调用的一部分。它大致可以分为离线建库和在线检索两部分。对于最简单的关键字匹配+在线检索，这对应的是哪家互联网公司的业务？答案是百度。</p>
-<p>而离线建库中文档切分，如何判断切分文档时要从哪里分隔，但这一部分也不断有论文出现。 例如孟加拉国研究人员发表在 NeurIPS 2026 的论文：通过统计检验确定切分位置。具体内容可以忽略，大家了解这部分水很深，可做的事情非常多就好</p>
-<p><a href="https://arxiv.org/abs/2612.17483">https://arxiv.org/abs/2612.17483</a></p>
-<p><a href="https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ">https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ</a></p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-04.png" srcset="/img/loading.gif" lazyload alt="第 04 页 · L4 底层原理"></p>
+<p>而离线建库中文档切分，如何判断切分文档时要从哪里分隔，但这一部分也不断有论文出现。 例如孟加拉国研究人员发表在 NeurIPS 2026 的<a href="https://arxiv.org/abs/2612.17483">论文</a>：<a href="https://mp.weixin.qq.com/s/NH3Mf1XbmJyqAP6NtWXMLQ">通过统计检验确定切分位置</a>。具体内容可以忽略，大家了解这部分可做的事情非常多就好</p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmwnazaj31hc0u04c3.jpg" srcset="/img/loading.gif" lazyload alt="第 04 页 · L4 底层原理"></p>
 <p>而更深层的 L4 底层原理，可以做的事更多</p>
 <ul>
 <li>DeepSeek Harness的源码实现/工程规范，可以深入探索</li>
@@ -382,22 +380,23 @@
 </ul>
 <p>这部分肯定没有时间分享，所以只会在最后放出参考文献，感兴趣的同学围观就行</p>
 <h2 id="L0-表面现象">L0 表面现象</h2>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-05.png" srcset="/img/loading.gif" lazyload alt="第 05 页 · L0：从表面现象开始"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmwwpdtj31hc0u0dkn.jpg" srcset="/img/loading.gif" lazyload alt="第 05 页 · L0：从表面现象开始"></p>
 <p>好，那我们先从第一层视角开始吧。</p>
 <p>在最直观的感受里，一次输入就是<code>用户提问----LLM处理----返回响应</code> 的过程</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-06.png" srcset="/img/loading.gif" lazyload alt="第 06 页 · 发出消息-模型处理-收到回复"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmx930jj31hc0u07kn.jpg" srcset="/img/loading.gif" lazyload alt="第 06 页 · 发出消息-模型处理-收到回复"></p>
 <p>示例</p>
-<p>用户: 我想了解deepseek-harness是怎么管理上下文的，这块有人做过解析吗，我看下他们写的博客文章？ 我本地也有dsh的源码， D:\win_www\deepseek-harness，你也可以参考</p>
+<blockquote>
+<p>用户: 我想了解deepseek-harness是怎么管理上下文的，这块有人做过解析吗，我看下他们写的博客文章？ 我本地也有dsh的源码， <code>D:\win_www\deepseek-harness</code>，你也可以参考</p>
 <p>DeepSeek Harness: 已完成，用时 6分56秒</p>
 <p>回复：有，而且已经形成一个不小的“二手文献群”了。我一边让一个子代理去扫公开文章，一边直接读了本地代码检出（0.2.3-alpha.3，commit 841f76d，2026-11-28），两边对照着给你一份结论。</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-07.png" srcset="/img/loading.gif" lazyload alt="第 07 页 · 但这会带来一个问题"></p>
+</blockquote>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmxfr9bj31hc0u0k7y.jpg" srcset="/img/loading.gif" lazyload alt="第 07 页 · 但这会带来一个问题"></p>
 <p>但这会带来一个问题</p>
 <p>如果只返回响应文本，那这就只是一条单向工作流，LLM只能被动响应无法执行动作去与世界交互</p>
 <p>这种情况下，返回内容充满错误、幻觉是可以预见的</p>
-<p>所以2025年，大家对AI的印象是「如何看待AI一本正经的胡说八道」</p>
-<p><a href="https://paper.people.com.cn/rmrb/pc/content/202507/02/content_30083940.html">https://paper.people.com.cn/rmrb/pc/content/202507/02/content_30083940.html</a></p>
+<p>所以2025年，大家对AI的印象是<a href="https://paper.people.com.cn/rmrb/pc/content/202507/02/content_30083940.html">「如何看待AI一本正经的胡说八道」</a></p>
 <h2 id="L1-Agent-Loop">L1 Agent Loop</h2>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-08.png" srcset="/img/loading.gif" lazyload alt="第 08 页 · LLM返回时有两种选择"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmxlnifj31hc0u0qb5.jpg" srcset="/img/loading.gif" lazyload alt="第 08 页 · LLM返回时有两种选择"></p>
 <p>L1：Agent Loop</p>
 <p>所以针对这个问题，有了第一层解决方案：引入循环</p>
 <p>通过引入stop_reason字段，让大模型返回时有了两种选择</p>
@@ -405,30 +404,30 @@
 <li>返回文本：和往常一样，表示结束</li>
 <li>返回tool call：调用工具</li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-09.png" srcset="/img/loading.gif" lazyload alt="第 09 页 · 这就形成了经典的Agent Loop"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmxsltsj31hc0u0wlo.jpg" srcset="/img/loading.gif" lazyload alt="第 09 页 · 这就形成了经典的Agent Loop"></p>
 <p>这就形成了经典的Agent Loop</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-10.png" srcset="/img/loading.gif" lazyload alt="第 10 页 · 当然stop reason还有其他场景"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmxzm5wj31hc0u0qh0.jpg" srcset="/img/loading.gif" lazyload alt="第 10 页 · 当然stop reason还有其他场景"></p>
 <p>当然stop reason还有其他场景，OpenAI当前规范、OpenAI兼容规范、Claude规范三种均不相同，但含义类似。在这里作为guide不做细究</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-11.png" srcset="/img/loading.gif" lazyload alt="第 11 页 · 实际流程变为"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmyabo7j31hc0u0tiz.jpg" srcset="/img/loading.gif" lazyload alt="第 11 页 · 实际流程变为"></p>
 <p>这样请求流程就变为</p>
 <p>请求进入 -&gt; 模型判断当前是否可以直接回答</p>
 <p>若可以回答, stop_reason为 end，返回具体文本</p>
 <p>若需要扩展信息 -&gt; stop_reason为tool_call，返回具体调用的工具</p>
 <p>运行时 执行工具，将原始请求+工具调用结果一起发送给模型。</p>
 <p>重复循环，直到stop_reason为end，返回文本，流程结束</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-12.png" srcset="/img/loading.gif" lazyload alt="第 12 页 · 模型第一次返回的内容就是3个工具调用"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmyiafzj31hc0u0qlh.jpg" srcset="/img/loading.gif" lazyload alt="第 12 页 · 模型第一次返回的内容就是3个工具调用"></p>
 <p>例如在我们向DeepSeek Harness提问时，模型第一次返回的内容就是3个工具调用：查阅dsh-doc、进行网页搜索、调用powershell工具获取文件内容</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-13.png" srcset="/img/loading.gif" lazyload alt="第 13 页 · #19　assistant/message"></p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-14.png" srcset="/img/loading.gif" lazyload alt="第 14 页 · 所以，Agent开发就这么简单吗"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmyp1igj31hc0u0wue.jpg" srcset="/img/loading.gif" lazyload alt="第 13 页 · DSH-原始日志"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fmyugyqj31hc0u0n4l.jpg" srcset="/img/loading.gif" lazyload alt="第 14 页 · 所以，Agent开发就这么简单吗"></p>
 <p>Agent循环是一个非常完美的模型，Codex、Claude Code、DeepSeek Harness实际上都在用这个流程进行</p>
 <p>所有欠缺的能力都可以通过增加tool解决，所有判定也都能通过模型最终返回的文本得到</p>
 <p>如果不出意外的话，我们的分享到这里也就结束了</p>
 <p>所以，Agent开发就这么简单吗</p>
 <p>实际上，只要我们视角稍微深入下抵达L2层，就会发现：<strong>当然不是</strong></p>
 <h2 id="L2-工程机制">L2 工程机制</h2>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-15.png" srcset="/img/loading.gif" lazyload alt="第 15 页 · L2 工程机制：Agent Loop 实现中会遇到的问题"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmz2ohyj31hc0u0wq6.jpg" srcset="/img/loading.gif" lazyload alt="第 15 页 · L2 工程机制：Agent Loop 实现中会遇到的问题"></p>
 <p>对于 Agent Loop ，我们在实现起来会遇到各种各样的问题：</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-16.png" srcset="/img/loading.gif" lazyload alt="第 16 页 · L2 工程机制：Agent Loop 实现中会遇到的问题"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmzb9ntj31hc0u0n7d.jpg" srcset="/img/loading.gif" lazyload alt="第 16 页 · L2 工程机制：Agent Loop 实现中会遇到的问题"></p>
 <table>
 <thead>
 <tr>
@@ -483,7 +482,7 @@
 </tr>
 </tbody>
 </table>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-17.png" srcset="/img/loading.gif" lazyload alt="第 17 页 · 由此，就引出了DeepSeek Harness中的关键概念"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fmzihplj31hc0u0n45.jpg" srcset="/img/loading.gif" lazyload alt="第 17 页 · 由此，就引出了DeepSeek Harness中的关键概念"></p>
 <p>为了解决这些问题，就引出了DeepSeek Harness中的基本概念</p>
 <ul>
 <li>日志系统</li>
@@ -492,7 +491,7 @@
 </ul>
 <p>我们借助这次对话，梳理一下</p>
 <h3 id="日志系统">日志系统</h3>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-18.png" srcset="/img/loading.gif" lazyload alt="第 18 页 · 前置限制：模型的无状态与有限记忆"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fmzpcevj31hc0u07ie.jpg" srcset="/img/loading.gif" lazyload alt="第 18 页 · 前置限制：模型的无状态与有限记忆"></p>
 <p>首先明确一下我们面临的问题: 大模型本身的限制。</p>
 <p>可以认为大模型是一位智商认知极高，但记忆空间有限的无记忆者，我们的所有工作，都是围绕这个限制进行</p>
 <ul>
@@ -500,20 +499,20 @@
 <li>模型的记忆空间，最多能存储1M内容</li>
 <li>而且这1M空间也不能完整利用。模型存在明显的<a href="https://levix.substack.com/i/174495585/%E5%BD%93%E5%89%8D%E5%AE%9E%E9%99%85%E5%8F%AF%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%8A%80%E6%9C%AF%E8%BE%B9%E7%95%8C">上下文腐化</a>现象：随长度增加，模型能力会有明显下降。经验上以40%为阈值</li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-19.png" srcset="/img/loading.gif" lazyload alt="第 19 页 · 前置限制: 模型本身能力"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fmzzzhkj31hc0u0gxr.jpg" srcset="/img/loading.gif" lazyload alt="第 19 页 · 前置限制: 模型本身能力"></p>
 <p>而模型本身能力，也存在限制。</p>
 <p>在我实际进行的测试中，相同测试标准和提示词，仅更换模型，可以看到<code>Qwen3-30B-A3B-Instruct-2507</code>、 <code>Qwen3.6-35B-A3B</code> 、 <code>DeepSeek-V4-Flash-0731</code> 的效果有明显提高。新模型优于旧模型，大模型优于小模型</p>
 <p>整体来说，模型能力随迭代、参数量提升越来越强</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-20.png" srcset="/img/loading.gif" lazyload alt="第 20 页 · Harness的核心目标"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn06womj31hc0u079u.jpg" srcset="/img/loading.gif" lazyload alt="第 20 页 · Harness的核心目标"></p>
 <p>所以，对Harness来说，最重要的事是：在模型有限的上下文空间里，向其展示足够决策的信息，以让模型生成行动</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-21.png" srcset="/img/loading.gif" lazyload alt="第 21 页 · 日志系统目标（互相矛盾）"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn0bz0vj31hc0u0qe8.jpg" srcset="/img/loading.gif" lazyload alt="第 21 页 · 日志系统目标（互相矛盾）"></p>
 <p>这就形成了互相矛盾的日志系统目标</p>
 <ul>
 <li>为了记录历史：我们需要完整记录Agent的行为，方便后续排查、回放、恢复会话</li>
 <li>为了保证内容在模型输出范围内：我们还需要构建上下文，主动移出或者压缩不需要的部分</li>
 </ul>
 <p>也就是说，我们希望有这么一套方案：即能改变 Agent 下一次看到什么，又能保留 Agent 上一次看到了什么</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-22.png" srcset="/img/loading.gif" lazyload alt="第 22 页 · DSH的实现"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn0kt8ij31hc0u0tjb.jpg" srcset="/img/loading.gif" lazyload alt="第 22 页 · DSH的实现"></p>
 <p>DSH的答案是将日志分为了事件日志和Surface两部分</p>
 <table>
 <thead>
@@ -541,12 +540,12 @@
 <li>Surface 是从历史档案中选取内容、确定阅读顺序的目录</li>
 <li>Messages 则是根据Surface，从Event Log中取出原文，整理后得到的，实际交付给LLM的正文</li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-23.png" srcset="/img/loading.gif" lazyload alt="第 23 页 · Event Log、Surface、Messages"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn0qiw8j31hc0u0gx6.jpg" srcset="/img/loading.gif" lazyload alt="第 23 页 · Event Log、Surface、Messages"></p>
 <p>实际流程如上</p>
 <h4 id="第一轮对话">第一轮对话</h4>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-24.png" srcset="/img/loading.gif" lazyload alt="第 24 页 · 第一轮对话: 原始日志"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn0x1eej31hc0u0wzw.jpg" srcset="/img/loading.gif" lazyload alt="第 24 页 · 第一轮对话: 原始日志"></p>
 <p>以DeepSeek Harness中的第一轮对话为例</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-25.png" srcset="/img/loading.gif" lazyload alt="第 25 页 · 固定注入、用户提问、系统自动注入"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn16k22j31hc0u0dr4.jpg" srcset="/img/loading.gif" lazyload alt="第 25 页 · 固定注入、用户提问、系统自动注入"></p>
 <p>首先，固定注入</p>
 <p>系统提示词</p>
 <p><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/system-prompt/README.zh.md#harness-%E8%BA%AB%E4%BB%BD">人格设定</a></p>
@@ -554,19 +553,19 @@
 <p><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/system-prompt/README.zh.md#%E5%B7%A5%E5%85%B7-schema">工具列表</a></p>
 <p>接着是用户提问</p>
 <blockquote>
-<p>我想了解deepseek-harness是怎么管理上下文的，这块有人做过解析吗，我看下他们写的博客文章？ 我本地也有dsh的源码， D:\win_www\find-job\deepseek-harness，你也可以参考</p>
+<p>我想了解deepseek-harness是怎么管理上下文的，这块有人做过解析吗，我看下他们写的博客文章？ 我本地也有dsh的源码， <code>D:\win_www\find-job\deepseek-harness</code>，你也可以参考</p>
 </blockquote>
 <p>接着是系统自动注入的运行环境信息、skill列表、时间信息</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-26.png" srcset="/img/loading.gif" lazyload alt="第 26 页 · 第一轮返回一段思考文本和3个工具调用"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1ce5ij31hc0u0nb7.jpg" srcset="/img/loading.gif" lazyload alt="第 26 页 · 第一轮返回一段思考文本和3个工具调用"></p>
 <p>然后启动LLM，第一轮返回一段思考文本和3个工具调用，分别是</p>
 <p>【skill调用】阅读dsh-doc</p>
 <p>【tool调用】web_search</p>
 <p><code>&quot;deepseek-harness 上下文管理 解析&quot;, &quot;DeepSeek Harness context management blog&quot;, &quot;deepseek harness 压缩 compaction 上下文&quot;</code></p>
 <p>【tool调用】执行powershell命令，查阅本地源码目录</p>
 <figure class="highlight jboss-cli"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs jboss-cli">&#123; <span class="hljs-keyword">command</span>:<span class="hljs-string">&quot;Get-ChildItem -Force D:\win_www\find-job\deepseek-harness | Select-Object Mode,Name; echo &quot;</span><span class="hljs-params">---</span><span class="hljs-string">&quot;; Get-ChildItem D:\win_www\find-job\deepseek-harness\packages -ErrorAction SilentlyContinue | Select-Object Name&quot;</span>, description:<span class="hljs-string">&quot;List local DSH repo top level&quot;</span> &#125;<br></code></pre></td></tr></table></figure>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-27.png" srcset="/img/loading.gif" lazyload alt="第 27 页 · 接下来是21个步骤，35次工具调用……"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1km9uj31hc0u0dpp.jpg" srcset="/img/loading.gif" lazyload alt="第 27 页 · 接下来是21个步骤，35次工具调用……"></p>
 <p>接下来是21个步骤，35次工具调用。这里略过不提</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-28.png" srcset="/img/loading.gif" lazyload alt="第 28 页 · 第一轮对话: Surface生成"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1rh7wj31hc0u0ao4.jpg" srcset="/img/loading.gif" lazyload alt="第 28 页 · 第一轮对话: Surface生成"></p>
 <p>最后是 Surface生成</p>
 <table>
 <thead>
@@ -647,7 +646,7 @@
 </tbody>
 </table>
 <p>产出的surface状态为：[7, 8, 9, 10, 11]</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-29.png" srcset="/img/loading.gif" lazyload alt="第 29 页 · 决定调用skill、web_search、pwsh三个工具后"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn1xd41j31hc0u0tof.jpg" srcset="/img/loading.gif" lazyload alt="第 29 页 · 决定调用skill、web_search、pwsh三个工具后"></p>
 <p>决定调用skill、web_search、pwsh三个工具后</p>
 <table>
 <thead>
@@ -744,13 +743,13 @@
         S7[&quot;30&quot;]
     end
 
-    A --\&gt; S1
-    B --\&gt; S2
-    C --\&gt; S3
-    E --\&gt; S4
-    G --\&gt; S5
-    I --\&gt; S6
-    K --\&gt; S7
+    A --&gt; S1
+    B --&gt; S2
+    C --&gt; S3
+    E --&gt; S4
+    G --&gt; S5
+    I --&gt; S6
+    K --&gt; S7
 
     style D fill:#eeeeee,color:#666
     style F fill:#eeeeee,color:#666
@@ -758,36 +757,36 @@
     style J fill:#eeeeee,color:#666
     style L fill:#eeeeee,color:#666
 </code></pre>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-30.png" srcset="/img/loading.gif" lazyload alt="第 30 页 · 如果不发生压缩/事实重建的话"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn25rrqj31hc0u07ek.jpg" srcset="/img/loading.gif" lazyload alt="第 30 页 · 如果不发生压缩/事实重建的话"></p>
 <p>如果不发生压缩/事实重建的话，那么当前surface只要通过filter过滤就能完成</p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-keyword">const</span> surface = events.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> &#123;<br>    <span class="hljs-keyword">return</span> [<br>        <span class="hljs-string">&#x27;system/message&#x27;</span>,<br>        <span class="hljs-string">&#x27;developer/message&#x27;</span>,<br>        <span class="hljs-string">&#x27;user/message&#x27;</span>,<br>        <span class="hljs-string">&#x27;assistant/message&#x27;</span>,<br>        <span class="hljs-string">&#x27;tool/result&#x27;</span><br>    ].<span class="hljs-title function_">includes</span>(event.<span class="hljs-property">type</span>)<br>&#125;)<br></code></pre></td></tr></table></figure>
 <h4 id="会话压缩与-Surface-重建">会话压缩与 Surface 重建</h4>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-31.png" srcset="/img/loading.gif" lazyload alt="第 31 页 · 压缩前的 Surface 和压缩后的 Surface"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn2pjzqj31hc0u0gvl.jpg" srcset="/img/loading.gif" lazyload alt="第 31 页 · 压缩前的 Surface 和压缩后的 Surface"></p>
 <p>但考虑到压缩后，就会出现这样的神奇场景</p>
 <p>假设当前有17号事件，需要对15触发压缩----记为8号</p>
 <p>那么8号事件作为1~5的总结，需要出现在6/7号之前 非常合理，但按顺序执行的filter就没法用了</p>
 <pre><code class=" mermaid">flowchart TB
     subgraph BEFORE[&quot;压缩前的 Surface&quot;]
         direction LR
-        A1[&quot;1 系统提示词&quot;] --\&gt; A2[&quot;2 用户 A&quot;]
-        A2 --\&gt; A3[&quot;3 回答 A&quot;]
-        A3 --\&gt; A4[&quot;4 用户 B&quot;]
-        A4 --\&gt; A5[&quot;5 回答 B&quot;]
-        A5 --\&gt; A6[&quot;6 用户 C&quot;]
-        A6 --\&gt; A7[&quot;7 回答 C&quot;]
+        A1[&quot;1 系统提示词&quot;] --&gt; A2[&quot;2 用户 A&quot;]
+        A2 --&gt; A3[&quot;3 回答 A&quot;]
+        A3 --&gt; A4[&quot;4 用户 B&quot;]
+        A4 --&gt; A5[&quot;5 回答 B&quot;]
+        A5 --&gt; A6[&quot;6 用户 C&quot;]
+        A6 --&gt; A7[&quot;7 回答 C&quot;]
     end
 
     subgraph AFTER[&quot;压缩后的 Surface&quot;]
         direction LR
-        B1[&quot;1 系统提示词&quot;] --\&gt; B8[&quot;8 历史摘要&quot;]
-        B8 --\&gt; B6[&quot;6 用户 C&quot;]
-        B6 --\&gt; B7[&quot;7 回答 C&quot;]
+        B1[&quot;1 系统提示词&quot;] --&gt; B8[&quot;8 历史摘要&quot;]
+        B8 --&gt; B6[&quot;6 用户 C&quot;]
+        B6 --&gt; B7[&quot;7 回答 C&quot;]
     end
 
-    A2 -.-\&gt; B8
-    A3 -.-\&gt; B8
-    A4 -.-\&gt; B8
-    A5 -.-\&gt; B8
+    A2 -.-&gt; B8
+    A3 -.-&gt; B8
+    A4 -.-&gt; B8
+    A5 -.-&gt; B8
 
     style A2 fill:#ffdddd,color:#333
     style A3 fill:#ffdddd,color:#333
@@ -796,16 +795,16 @@
     style B8 fill:#c8f5cf,color:#333
 
 </code></pre>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-32.png" srcset="/img/loading.gif" lazyload alt="第 32 页 · 关键概念: surfaceOp/sourceEventSeqs"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn2wd1cj31hc0u0dra.jpg" srcset="/img/loading.gif" lazyload alt="第 32 页 · 关键概念: surfaceOp/sourceEventSeqs"></p>
 <p>为了解决问题，DSH设计了surfaceOp概念</p>
 <p>surfaceOp只有两个操作：‘append’ 与 { op: ‘replace’ startSeq: SessionSeq endSeq: SessionSeq }</p>
 <p>对于日志中的数据，要么Append到最后</p>
 <p>要么将start/end之间替换为当前值</p>
 <p>实际对应的<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/session-store/src/surface.ts#L247">代码</a>就是push和splice</p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-keyword">if</span> (plan?.<span class="hljs-property">kind</span> === <span class="hljs-string">&#x27;append&#x27;</span>) &#123;<br>  state.<span class="hljs-property">nodes</span>.<span class="hljs-title function_">push</span>(plan.<span class="hljs-property">seq</span>)<br>&#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (plan?.<span class="hljs-property">kind</span> === <span class="hljs-string">&#x27;replace&#x27;</span>) &#123;<br>  state.<span class="hljs-property">nodes</span>.<span class="hljs-title function_">splice</span>(<br>    plan.<span class="hljs-property">startIdx</span>,<br>    plan.<span class="hljs-property">endIdx</span> - plan.<span class="hljs-property">startIdx</span> + <span class="hljs-number">1</span>,<br>    plan.<span class="hljs-property">seq</span><br>  )<br>  state.<span class="hljs-property">replaceGeneration</span> += <span class="hljs-number">1</span><br>  state.<span class="hljs-property">contentGeneration</span> += <span class="hljs-number">1</span><br>&#125;<br></code></pre></td></tr></table></figure>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-33.png" srcset="/img/loading.gif" lazyload alt="第 33 页 · 实际执行: push 和 splice"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn32h76j31hc0u0n7y.jpg" srcset="/img/loading.gif" lazyload alt="第 33 页 · 实际执行: push 和 splice"></p>
 <p>其实小程序转换框架<a href="https://docs.taro.zone/docs/platform-plugin/reconciler">Taro</a>，也是基于这个原理，借助 React Reconciler 做中转，通过监听用户代码中的虚拟dom变更事件，将操作翻译成小程序中的push和splice，从而在各小程序平台上运行</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-34.png" srcset="/img/loading.gif" lazyload alt="第 34 页 · sourceEventSeqs"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3bfnwj31hc0u0qc2.jpg" srcset="/img/loading.gif" lazyload alt="第 34 页 · sourceEventSeqs"></p>
 <p>sourceEventSeqs相对比较简单，用来记录当前事件的数据来源</p>
 <p>对于工具执行结果</p>
 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span> <span class="hljs-attr">&quot;seq&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">21</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool/result&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;surfaceOp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;append&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;sourceEventSeqs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">20</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
@@ -813,7 +812,7 @@
 <p>对于压缩操作，sourceEventSeqs字段长这样</p>
 <figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span> <span class="hljs-attr">&quot;seq&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">8</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;user/message&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;surfaceOp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">&#123;</span> <span class="hljs-attr">&quot;op&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;replace&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;startSeq&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;endSeq&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span> <span class="hljs-punctuation">&#125;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;sourceEventSeqs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-number">2</span><span class="hljs-punctuation">,</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span> <span class="hljs-number">5</span><span class="hljs-punctuation">]</span> <span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
 <p>表示这条摘要来自(用于遮蔽)序号为2、3、4、5的日志</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-35.png" srcset="/img/loading.gif" lazyload alt="第 35 页 · 一次DSH中，实际的对话压缩过程"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3id7vj31hc0u04bz.jpg" srcset="/img/loading.gif" lazyload alt="第 35 页 · 一次DSH中，实际的对话压缩过程"></p>
 <p>再用来看一个会话压缩过程</p>
 <p>压缩前事件列表：</p>
 <table>
@@ -879,57 +878,57 @@
 <pre><code class=" mermaid">flowchart TD
     A[&quot;压缩前 Surface&lt;br/&gt;126 个节点&quot;]
 
-    A --\&gt; B[&quot;7&lt;br/&gt;系统提示词&quot;]
-    A --\&gt; C[&quot;8 ～ 590&lt;br/&gt;124 个历史消息节点&quot;]
-    A --\&gt; D[&quot;594&lt;br/&gt;最后一次模型回复&quot;]
+    A --&gt; B[&quot;7&lt;br/&gt;系统提示词&quot;]
+    A --&gt; C[&quot;8 ～ 590&lt;br/&gt;124 个历史消息节点&quot;]
+    A --&gt; D[&quot;594&lt;br/&gt;最后一次模型回复&quot;]
 
-    C --\&gt; E[&quot;调用模型生成摘要&quot;]
-    E --\&gt; F[&quot;601 compaction/summary&lt;br/&gt;保存压缩记录&quot;]
-    F --\&gt; G[&quot;602 user/message&lt;br/&gt;执行 replace&quot;]
+    C --&gt; E[&quot;调用模型生成摘要&quot;]
+    E --&gt; F[&quot;601 compaction/summary&lt;br/&gt;保存压缩记录&quot;]
+    F --&gt; G[&quot;602 user/message&lt;br/&gt;执行 replace&quot;]
 
-    B --\&gt; H[&quot;压缩后 Surface&lt;br/&gt;[7, 602, 594]&quot;]
-    G --\&gt; H
-    D --\&gt; H
+    B --&gt; H[&quot;压缩后 Surface&lt;br/&gt;[7, 602, 594]&quot;]
+    G --&gt; H
+    D --&gt; H
 
-    H --\&gt; I[&quot;下一次模型请求&quot;]
+    H --&gt; I[&quot;下一次模型请求&quot;]
 
     style C fill:#ffdddd,color:#333
     style G fill:#c8f5cf,color:#333
     style H fill:#cce5ff,color:#333
 </code></pre>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-36.png" srcset="/img/loading.gif" lazyload alt="第 36 页 · DSH重启后，可以根据原始日志，重建出surface"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn3o7r1j31hc0u0tm3.jpg" srcset="/img/loading.gif" lazyload alt="第 36 页 · DSH重启后，可以根据原始日志，重建出surface"></p>
 <p>而DSH重启后，可以根据原始日志，重建出surface。只要事件日志相同，就可以建出相同的 Surface 顺序</p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-comment">// 简化后的重建逻辑</span><br><span class="hljs-keyword">const</span> surface = []<br><br><span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> event <span class="hljs-keyword">of</span> eventLog) &#123;<br>    <span class="hljs-keyword">const</span> operation = event.<span class="hljs-property">surfaceOp</span><br><br>    <span class="hljs-keyword">if</span> (!operation) &#123;<br>        <span class="hljs-keyword">continue</span><br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (operation === <span class="hljs-string">&#x27;append&#x27;</span>) &#123;<br>        surface.<span class="hljs-title function_">push</span>(event.<span class="hljs-property">seq</span>)<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> (operation.<span class="hljs-property">op</span> === <span class="hljs-string">&#x27;replace&#x27;</span>) &#123;<br>        <span class="hljs-keyword">const</span> start = surface.<span class="hljs-title function_">indexOf</span>(operation.<span class="hljs-property">startSeq</span>)<br>        <span class="hljs-keyword">const</span> end = surface.<span class="hljs-title function_">indexOf</span>(operation.<span class="hljs-property">endSeq</span>)<br><br>        surface.<span class="hljs-title function_">splice</span>(start, end - start + <span class="hljs-number">1</span>, event.<span class="hljs-property">seq</span>)<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 <pre><code class=" mermaid">flowchart TD
-    A[&quot;Agent Loop&lt;br/&gt;正常对话&quot;] --\&gt;|append| D
-    B[&quot;Compaction&lt;br/&gt;上下文压缩&quot;] --\&gt;|replace| D
-    C[&quot;Tool Result Pruner&lt;br/&gt;工具结果裁剪&quot;] --\&gt;|replace| D
+    A[&quot;Agent Loop&lt;br/&gt;正常对话&quot;] --&gt;|append| D
+    B[&quot;Compaction&lt;br/&gt;上下文压缩&quot;] --&gt;|replace| D
+    C[&quot;Tool Result Pruner&lt;br/&gt;工具结果裁剪&quot;] --&gt;|replace| D
 
     D[&quot;Session Event Log&lt;br/&gt;持久化事件及操作&quot;]
 
-    D --\&gt; E[&quot;SurfaceManager&quot;]
+    D --&gt; E[&quot;SurfaceManager&quot;]
 
-    E --\&gt; F[&quot;Session Surface&lt;br/&gt;当前有效的消息顺序&quot;]
+    E --&gt; F[&quot;Session Surface&lt;br/&gt;当前有效的消息顺序&quot;]
 
-    F --\&gt; G[&quot;deriveMessages()&quot;]
+    F --&gt; G[&quot;deriveMessages()&quot;]
 
-    G --\&gt; H[&quot;Message[]&quot;]
+    G --&gt; H[&quot;Message[]&quot;]
 
-    H --\&gt; I[&quot;组装下一次模型请求&quot;]
+    H --&gt; I[&quot;组装下一次模型请求&quot;]
 </code></pre>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-37.png" srcset="/img/loading.gif" lazyload alt="第 37 页 · 对话压缩的实际执行过程"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn3ydxqj31hc0u0dud.jpg" srcset="/img/loading.gif" lazyload alt="第 37 页 · 对话压缩的实际执行过程"></p>
 <p>实际的代码压缩部分就<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/compaction-basic/src/summarizer.ts#L35">这一段</a></p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-keyword">const</span> messages = [<br>  systemPrompt,<br>  ...需要压缩的历史消息,<br>  &#123;<br>    <span class="hljs-attr">role</span>: <span class="hljs-string">&quot;user&quot;</span>,<br>    <span class="hljs-attr">content</span>: <span class="hljs-string">&quot;请将上述对话整理成结构化摘要……&quot;</span>,<br>  &#125;,<br>];<br><span class="hljs-keyword">const</span> summary = <span class="hljs-keyword">await</span> llm.<span class="hljs-title function_">generate</span>(&#123;<br>  messages,<br>  <span class="hljs-attr">tools</span>: 原来的工具定义,<br>&#125;);<br><br></code></pre></td></tr></table></figure>
 <p>提示词也很简单，原文是英语，<a href="https://lucky2024-pllove.github.io/deepseek-harness-learning/prompts/04-long/compaction_compaction-basic_compaction-instruction_prompt_zh">这里</a>翻译成中文进行展示</p>
 <figure class="highlight ldif"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs ldif">你现在充当这个 AI 编程助手的压缩引擎（compaction engine）。请把「上方」的对话压缩成一个结构化检查点（checkpoint），使另一个模型能够在零关键上下文损失的情况下继续这项工作。<br><br>严格按下面的 Markdown 结构输出：保留每一个小节，顺序不变。使用简练的要点（bullets），不要使用散文段落。空的小节写 &quot;(none)&quot;——绝不丢弃任何一个小节。<br><br><span class="hljs-comment">## Primary Request and Intent</span><br><span class="hljs-literal">-</span> [用户的原始目标与演变中的目标；在措辞本身重要的地方逐字引用]<br><br><span class="hljs-comment">## Key Technical Concepts</span><br><span class="hljs-literal">-</span> [涉及的技术、框架、模式与约定]<br><br><span class="hljs-comment">## Files and Code</span><br><span class="hljs-literal">-</span> [精确路径：为什么重要、关键变更或代码片段]<br><br><span class="hljs-comment">## Errors and Fixes</span><br><span class="hljs-literal">-</span> [错误：如何解决的，以及任何相关的用户反馈]<br><br><span class="hljs-comment">## Pending Jobs</span><br><span class="hljs-literal">-</span> [明确要求但尚未完成的工作]<br><br><span class="hljs-comment">## Current Work</span><br><span class="hljs-literal">-</span> [此检查点时刻正在进行的确切工作]<br><br><span class="hljs-comment">## Next Step</span><br><span class="hljs-literal">-</span> [与最近一次请求直接一致的单一下一步行动，或 &quot;(none)&quot;]<br><br><span class="hljs-comment">## Critical Context</span><br><span class="hljs-literal">-</span> [决策及其理由、约束、用户偏好、未决问题、继续工作所需的数据]<br><br>规则：<br><span class="hljs-literal">-</span> 撰写简洁的英文工程文体。保留精确的文件路径、命令、错误字符串、标识符、数值、函数签名和语法片段。<br><span class="hljs-literal">-</span> 忠实地记录用户反馈与明确指令，尤其是纠正性的内容。<br><span class="hljs-literal">-</span> 不要提及本次总结请求，也不要提及上下文已被压缩。<br><span class="hljs-literal">-</span> 只输出检查点文本：不要调用任何工具，也不要采取任何其他行动。<br><span class="hljs-literal">-</span> 如果对话中已经包含 &lt;compacted-summary&gt; 块，那是一个「先前检查点」。不要逐字向前复制它：保留仍然成立的事实，丢弃已过时的内容，并把更新的信息合并进同一结构下的单一汇总摘要。<br></code></pre></td></tr></table></figure>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-38.png" srcset="/img/loading.gif" lazyload alt="第 38 页 · 日志系统总结"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn455wsj31hc0u0n8d.jpg" srcset="/img/loading.gif" lazyload alt="第 38 页 · 日志系统总结"></p>
 <p>总结一下，DeepSeek Harness的日志主要有三部分</p>
 <ul>
 <li>基础：事件日志，保存变化的过程的原始记录</li>
 <li>概念：Surface，决定特定时点向模型展示的消息历史</li>
 <li>应用：请求重建，根据原始日志与Surface记录，让我们能够站在过去的时间点，复现当时的模型输入</li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-39.png" srcset="/img/loading.gif" lazyload alt="第 39 页 · 日志系统参考文档"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn4ca7sj31hc0u0woc.jpg" srcset="/img/loading.gif" lazyload alt="第 39 页 · 日志系统参考文档"></p>
 <p>最后贴下DeepSeek Harness日志相关的参考文档</p>
 <blockquote>
 <p>已经替大家看过，都是AI生成的稿件，阅读体验极差，不建议打开</p>
@@ -940,7 +939,7 @@
 <li><a href="https://github.com/Ai01/deepseek-harness-architecture/blob/main/03-session-log.md">社区(也是ai生成，但能看一点)</a></li>
 </ul>
 <h3 id="工具服务">工具服务</h3>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-40.png" srcset="/img/loading.gif" lazyload alt="第 40 页 · 工具: 连接现实世界"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn4m1jjj31hc0u0qc2.jpg" srcset="/img/loading.gif" lazyload alt="第 40 页 · 工具: 连接现实世界"></p>
 <h4 id="工具-连接现实世界">工具: 连接现实世界</h4>
 <p>在日志中我们注意到，如果Harness只分成两部分的话，那只会是日志(上下文)管理和工具调用。现在日志管理搞定，接下来就是工具调用了</p>
 <p>我们主要讨论三个灵魂问题</p>
@@ -949,7 +948,7 @@
 <li>大模型怎样调用工具</li>
 <li>都有哪些工具</li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-41.png" srcset="/img/loading.gif" lazyload alt="第 41 页 · 第一个问题：什么是工具"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn4tco4j31hc0u0tkc.jpg" srcset="/img/loading.gif" lazyload alt="第 41 页 · 第一个问题：什么是工具"></p>
 <p>首先第一个问题：什么是工具</p>
 <p>概括来说，凡是LLM本身无法直接实现，需要通过外部接口实现的功能，都属于工具(tool call)。所以</p>
 <ul>
@@ -957,13 +956,13 @@
 <li>执行skill / MCP 也是工具</li>
 <li>用代码执行工作显然也是工具</li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-42.png" srcset="/img/loading.gif" lazyload alt="第 42 页 · 进阶：调用SubAgent在主进程视角下也是工具"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn53xw3j31hc0u0151.jpg" srcset="/img/loading.gif" lazyload alt="第 42 页 · 进阶：调用SubAgent在主进程视角下也是工具"></p>
 <p>进一步的，SubAgent调用在主进程视角下也是<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/tool-subagent/src/index.ts#L223">工具</a></p>
 <p>只不过SubAgent在调用方视角下是tool call，但在自身视角下是一个独立Agent Session会话，也会单独记录日志。只是要将执行结果作为tool_result 返回给调用方而已</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-43.png" srcset="/img/loading.gif" lazyload alt="第 43 页 · 所以，一切皆tool call"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn5b6m0j31hc0u0n5e.jpg" srcset="/img/loading.gif" lazyload alt="第 43 页 · 所以，一切皆tool call"></p>
 <p>所以，一切皆tool call，不同tool call之间只有响应时长和负责功能的区别，在模型视角下，并没有其他区分</p>
 <p>甚至扩展一下：人类决策也可以视为一种tool call</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-44.png" srcset="/img/loading.gif" lazyload alt="第 44 页 · 第二个问题：大模型怎样调用工具"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fn5hqz2j31hc0u013j.jpg" srcset="/img/loading.gif" lazyload alt="第 44 页 · 第二个问题：大模型怎样调用工具"></p>
 <p>那么第二个问题：大模型怎样调用工具</p>
 <p>其实我们在日志章节中已经看到了，工具调用分三步</p>
 <ol>
@@ -971,143 +970,17 @@
 <li>根据模型返回的tool_use 字段，确认待调用工具并执行</li>
 <li>将工具执行结果作为tool_result注入上下文，提交给LLM</li>
 </ol>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-45.png" srcset="/img/loading.gif" lazyload alt="第 45 页 · 第三个问题：都有哪些工具可调用"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn5npvsj31hc0u0ti6.jpg" srcset="/img/loading.gif" lazyload alt="第 45 页 · 第三个问题：都有哪些工具可调用"></p>
 <p>第三个问题：都有哪些工具可调用</p>
 <p>由于工具本身包罗万象，所以这里仅展示，不再详细列举</p>
 <ul>
 <li><a href="https://developers.openai.com/zh-Hans/api/docs/guides/tools#available-tools">codex</a></li>
 <li><a href="https://platform.claude.com/docs/zh-CN/agents-and-tools/tool-use/define-tools">claude code</a></li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-46.png" srcset="/img/loading.gif" lazyload alt="第 46 页 · DeepSeek Harness 工具列表：注册在ctx.tools下"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn5vg1hj31hc0u0n8s.jpg" srcset="/img/loading.gif" lazyload alt="第 46 页 · DeepSeek Harness 工具列表：注册在ctx.tools下"></p>
 <p>而 DeepSeek Harness 的工具都注册在<a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/tool-catalog.zh.md">ctx.tools</a>下</p>
 <p>这里也是仅列举部分</p>
-<table>
-<thead>
-<tr>
-<th>工具包</th>
-<th>模型可见名称</th>
-<th>依赖</th>
-<th>写入／影响</th>
-<th>随产品发布的别名</th>
-<th>部署说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>@deepseek-ai/dsh-im</td>
-<td>im_history, im_members, im_read, im_read_file, im_read_image, im_reply, im_send, im_send_file</td>
-<td>ctx.tools, <a href="http://ctx.im">ctx.im</a>, ctx.systemPrompt, ctx.fs + ctx.workingDirectory (im_send_file)</td>
-<td>tool/call, IM send receipts for publication, tool/result</td>
-<td>-</td>
-<td>读取调用方可使用的聊天中的消息、历史页与媒体，显式发布 markdown 消息、回复或文件，并读取消息中的一张图片或一个文件。tools.readOnly 只注册读取工具。除非会话以流式方式回复，否则助手输出保持私有；结果不确定的发送绝不会自动重试。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-session-control</td>
-<td>session_send_message</td>
-<td>ctx.tools、ctx.sessionController、ctx.workspaceRegistry、调用 Agent</td>
-<td>tool/call、接收方的 agent/inbox/spliced、tool/result</td>
-<td>-</td>
-<td>dsh-web-app bundle 以禁用行挂载本包；Web Session controller 负责激活每个目标。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-plugin-manager</td>
-<td>plugin_manager</td>
-<td>ctx.tools, ctx.pluginManager, ctx.sandboxPolicy</td>
-<td>tool/call, tool/result, user/message</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-plugin-market</td>
-<td>plugin_market</td>
-<td>ctx.tools, ctx.pluginMarket</td>
-<td>tool/call, tool/result</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-mcp-resources</td>
-<td>list_mcp_resource_templates, list_mcp_resources, read_mcp_resource</td>
-<td>ctx.tools, ctx.mcpResources</td>
-<td>tool/call, tool/result</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-experimental-browser-use-stagehand-native</td>
-<td>stagehand_act、stagehand_extract、stagehand_navigate、stagehand_observe、stagehand_screenshot、stagehand_tabs</td>
-<td>ctx.browserUse、ctx.agents、ctx.tools、ctx.systemPrompt</td>
-<td>tool/call、tool/result</td>
-<td>-</td>
-<td>-</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-ask-user</td>
-<td>ask_user_question</td>
-<td>ctx.tools、ctx.userQuestions</td>
-<td>tool/call、tool/result after an answer or timeout、late user/message</td>
-<td>-</td>
-<td>ask_user_question 默认保持原有阻塞行为；设置 mode: timed 后才启用前台超时与 pending 结果，同时问题仍可回答；timed 模式内 timeout: -1 让本次调用无限期阻塞。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-registry-ptc</td>
-<td>run_code</td>
-<td>ctx.workingDirectory (Agent executions)、ctx.tools、ctx.ptcRuntime、ctx.systemPrompt</td>
-<td>tool/call、one tool/ptc-dispatch-start + tool/ptc-dispatch pair per bridged sub-call、tool/result</td>
-<td>-</td>
-<td>PTC 根注册表只向模型公开 run_code，并在生成的 TypeScript SDK 中声明其作用域提供的其他工具。程序绑定按提交顺序进入共享的受守卫工具流水线；并行安全的函数体最多重叠 maxParallelSubCalls 个，嵌套结果保持与外层程序关联。最终超时时间与 maxSubCallsPerMinute 决定调用总额度；超限会终止程序。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-plan-mode</td>
-<td>exit_plan_mode</td>
-<td>ctx.tools、ctx.systemPrompt、ctx.agents、ctx.userQuestions (execution time, opportunistic)</td>
-<td>tool/call、plan/mode inactive on an approved review、tool/result</td>
-<td>-</td>
-<td>规划未激活时，exit_plan_mode 仍保留在面向模型的 schema 中，这样状态转换不会在规划策略变更之外额外造成工具目录变动。其执行路径会拒绝规划模式之外的调用；在规划模式下，它通过用户交互 seam 提交计划（批准／根据反馈继续规划），批准后会在步骤边界记录规划模式已停用。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-bash</td>
-<td>bash</td>
-<td>ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path</td>
-<td>tool/call、tool/result</td>
-<td>-</td>
-<td>bash 工具是 bash 执行器 seam 面向模型的消费方。组合中有 job 注册表时，每次调用一启动就注册到通用 ctx.jobs 运行时，并通过 job_* 工具（来自 @deepseek-ai/dsh-tool-jobs）收集／停止；没有注册表或 enableRunInBackground: false 时，工具注册不带 run_in_background 参数的纯前台 schema。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-document</td>
-<td>document_convert、document_recalculate、document_render</td>
-<td>ctx.workingDirectory、ctx.tools、ctx.fs、ctx.agents、ctx.officeKit、ctx.attachments and ctx.llm for document_render</td>
-<td>tool/call、tool/result with rendered image attachments、temporary converted files in the Office kit output store</td>
-<td>-</td>
-<td>Agent 成功加载 Office 技能后，从下一步起向其声明这些工具；上一次请求头已声明 Office 工具时继续保留。未安装 LibreOffice Kit 时，已声明工具的调用以 Office 服务的 unavailable 错误失败。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-present</td>
-<td>present</td>
-<td>ctx.workingDirectory、ctx.tools, ctx.fs, ctx.agents</td>
-<td>tool/call, deliverables/presented 在成功的最终结果之后, tool/result</td>
-<td>-</td>
-<td>交付归调用方 Session 所有；Web ui-deliverables 提供源文件打开与卡片。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-pwsh</td>
-<td>pwsh</td>
-<td>ctx.workingDirectory、ctx.tools、ctx.shell、ctx.systemPrompt、ctx.shellEnv、ctx.jobs for run_in_background and the job-backed foreground path</td>
-<td>tool/call、tool/result</td>
-<td>-</td>
-<td>pwsh 工具是 Windows 组合中 bash 执行器 seam 的 PowerShell 方言消费方（由 @deepseek-ai/dsh-pwsh-local 等 PowerShell 执行器为 ctx.shell 提供后端）；除沙箱接口外，它逐项对应 bash 工具调用。使用 run_in_background 的运行会注册到通用 ctx.jobs 运行时，并通过 job_* 工具收集／停止；托管的 DSH_* 环境来自 @deepseek-ai/dsh-shell-env。每次调用都在新进程中运行，不使用持久 PTY 会话。路径采用原生 C:… 形式，变量采用 $env:NAME。</td>
-</tr>
-<tr>
-<td>@deepseek-ai/dsh-tool-cordis</td>
-<td>cordis_inspect</td>
-<td>ctx.tools, ctx.cordisInspect</td>
-<td>tool/call, tool/result</td>
-<td>-</td>
-<td>Desktop 标准模式、创造模式和 SDK profile 提供一个只读运行时检查工具。省略 query 获取 provider 目录；传入 query 查询已声明的方法。Cordis host runner 提供检查注册表；Client 查询需要已连接页面。持久化变更编写为组合包，再通过 plugin_manager 安装。</td>
-</tr>
-</tbody>
-</table>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-47.png" srcset="/img/loading.gif" lazyload alt="第 47 页 · 扩展问题：工具太多怎么办"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn67qp3j31hc0u0aji.jpg" srcset="/img/loading.gif" lazyload alt="第 47 页 · 扩展问题：工具太多怎么办"></p>
 <p>进一步就有了扩展问题：工具太多怎么办</p>
 <p>答案是各Harness推出了 工具搜索工具。 工具默认放在注册表，在使用时通过<code>工具搜索工具</code>搜索工具</p>
 <ul>
@@ -1118,49 +991,49 @@
 <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-client/README.zh.md#%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD%E5%B7%A5%E5%85%B7">DeepSeek harness的实现</a></li>
 <li><a href="https://api-docs.deepseek.com/zh-cn/guides/tool_calls/?utm_source=chatgpt.com#deferred-tool-loading">deepseek 的模型api支持</a></li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-48.png" srcset="/img/loading.gif" lazyload alt="第 48 页 · 工具搜索工具的原理"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn6fkd6j31hc0u0qgl.jpg" srcset="/img/loading.gif" lazyload alt="第 48 页 · 工具搜索工具的原理"></p>
 <p>实现原理是对工具描述进行检索，找到匹配工具。常用算法比如正则匹配，或者bm25，可以根据业务场景选择。</p>
 <h3 id="插件体系">插件体系</h3>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-49.png" srcset="/img/loading.gif" lazyload alt="第 49 页 · 插件体系"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn6sf58j31hc0u0grs.jpg" srcset="/img/loading.gif" lazyload alt="第 49 页 · 插件体系"></p>
 <p>最后一个问题，我们能看到项目经历了各种阶段，而每一个阶段，都要塞进 Agent Loop 吗？</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-50.png" srcset="/img/loading.gif" lazyload alt="第 50 页 · Agent Loop: 从完美模型到屎山代码"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn70iyfj31hc0u0k3f.jpg" srcset="/img/loading.gif" lazyload alt="第 50 页 · Agent Loop: 从完美模型到屎山代码"></p>
 <p>回看一下我们最初的Agent Loop的样子：只有四步，而现在长这样</p>
 <pre><code class=" mermaid">flowchart TB
     subgraph C[&quot;Cordis 插件运行时&quot;]
         direction TB
         A[&quot;Agent Loop&quot;]
 
-        A --\&gt; B[&quot;会话与日志&quot;]
-        A --\&gt; D[&quot;上下文管理&quot;]
-        A --\&gt; E[&quot;工具调用&quot;]
-        A --\&gt; F[&quot;模型调用&quot;]
+        A --&gt; B[&quot;会话与日志&quot;]
+        A --&gt; D[&quot;上下文管理&quot;]
+        A --&gt; E[&quot;工具调用&quot;]
+        A --&gt; F[&quot;模型调用&quot;]
 
-        B --\&gt; B1[&quot;JSONL / SQLite&quot;]
-        D --\&gt; D1[&quot;时间注入 / 上下文压缩&quot;]
-        E --\&gt; E1[&quot;网页搜索 / 文件读写 / Shell&quot;]
-        F --\&gt; F1[&quot;DeepSeek / 其他模型适配器&quot;]
+        B --&gt; B1[&quot;JSONL / SQLite&quot;]
+        D --&gt; D1[&quot;时间注入 / 上下文压缩&quot;]
+        E --&gt; E1[&quot;网页搜索 / 文件读写 / Shell&quot;]
+        F --&gt; F1[&quot;DeepSeek / 其他模型适配器&quot;]
     end
 </code></pre>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-51.png" srcset="/img/loading.gif" lazyload alt="第 51 页 · Codex: Agent Loop模型"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn76b1jj31hc0u0q9y.jpg" srcset="/img/loading.gif" lazyload alt="第 51 页 · Codex: Agent Loop模型"></p>
 <p>可以看到，新版流程明显复杂多了，而这也符合我们对Agent 开发的原始印象</p>
 <p>例如Codex的架构长这样</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-52.png" srcset="/img/loading.gif" lazyload alt="第 52 页 · Claude Code: Agent Loop模型"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn7f47dj31hc0u0wu5.jpg" srcset="/img/loading.gif" lazyload alt="第 52 页 · Claude Code: Agent Loop模型"></p>
 <p>Claude Code的架构长这样</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-53.png" srcset="/img/loading.gif" lazyload alt="第 53 页 · 事实也的确如此，毕竟一个Agent系统至少包含以下模块"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn7mrb1j31hc0u0n5w.jpg" srcset="/img/loading.gif" lazyload alt="第 53 页 · 事实也的确如此，毕竟一个Agent系统至少包含以下模块"></p>
 <p>事实也的确如此，毕竟一个Agent系统至少包含以下模块</p>
 <p>系统提示词注入 - 技能加载 - 上下文压缩 - 工具注册 - 权限审批 - 沙箱隔离 - 日志持久化 - Token 统计 - 子 Agent 管理</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-54.png" srcset="/img/loading.gif" lazyload alt="第 54 页 · 所以我们的实现代码"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik7fn80m8hj31hc0u0dt1.jpg" srcset="/img/loading.gif" lazyload alt="第 54 页 · 所以我们的实现代码"></p>
 <p>所以我们的实现代码</p>
 <p>也从</p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) &#123;<br>    <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> llm.<span class="hljs-title function_">generate</span>(messages)<br><br>    <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">toolCalls</span>.<span class="hljs-property">length</span>) &#123;<br>        <span class="hljs-keyword">return</span> response.<span class="hljs-property">text</span><br>    &#125;<br><br>    <span class="hljs-keyword">const</span> results = <span class="hljs-keyword">await</span> <span class="hljs-title function_">executeTools</span>(response.<span class="hljs-property">toolCalls</span>)<br><br>    messages.<span class="hljs-title function_">push</span>(response, ...results)<br>&#125;<br></code></pre></td></tr></table></figure>
 <p>提升到了</p>
 <figure class="highlight ts"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs ts"><span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) &#123;<br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">loadSkills</span>()<br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">injectTime</span>()<br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">injectWorkspaceContext</span>()<br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">checkCompaction</span>()<br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">prepareTools</span>()<br><br>    <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> llm.<span class="hljs-title function_">generate</span>(messages)<br><br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">recordUsage</span>()<br>    <span class="hljs-keyword">await</span> <span class="hljs-title function_">saveLog</span>()<br><br>    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> tool <span class="hljs-keyword">of</span> response.<span class="hljs-property">toolCalls</span>) &#123;<br>        <span class="hljs-keyword">await</span> <span class="hljs-title function_">checkPermission</span>(tool)<br>        <span class="hljs-keyword">await</span> <span class="hljs-title function_">checkSandbox</span>(tool)<br>        <span class="hljs-keyword">await</span> <span class="hljs-title function_">executeTool</span>(tool)<br>    &#125;<br><br>    <span class="hljs-comment">// 越来越多的业务逻辑……</span><br>&#125;<br></code></pre></td></tr></table></figure>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-55.png" srcset="/img/loading.gif" lazyload alt="第 55 页 · 那么问题来了"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn89g3vj31hc0u0gv6.jpg" srcset="/img/loading.gif" lazyload alt="第 55 页 · 那么问题来了"></p>
 <p>那么问题来了。如果我们也需要实现如此多的工程能力，该如何组织这些代码？如何保证增加一个新功能时，不需要频繁修改已有的核心流程？</p>
 <p>DeepSeek Harness 给出的答案是 Cordis —— 一切皆插件</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-56.png" srcset="/img/loading.gif" lazyload alt="第 56 页 · Cordis 基本信息"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn8or42j31hc0u0ah9.jpg" srcset="/img/loading.gif" lazyload alt="第 56 页 · Cordis 基本信息"></p>
 <p>Cordis发布于22年4月，是由@Shigma 编写的只有2000行代码的项目。本意是用于维护QQ机器人繁多的插件，26年被引入DeepSeek Harness框架中，成为模型基座</p>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-57.png" srcset="/img/loading.gif" lazyload alt="第 57 页 · 在这个基座下，DeepSeek所有功能都可以通过插件实现"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn8zqz9j31hc0u0k6z.jpg" srcset="/img/loading.gif" lazyload alt="第 57 页 · 在这个基座下，DeepSeek所有功能都可以通过插件实现"></p>
 <p>在这个基座下，DeepSeek所有功能都可以通过插件实现</p>
 <table>
 <thead>
@@ -1212,21 +1085,21 @@
 </tr>
 </tbody>
 </table>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-58.png" srcset="/img/loading.gif" lazyload alt="第 58 页 · Cordis 插件体系"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ik7fn9eozjj31hc0u0dqp.jpg" srcset="/img/loading.gif" lazyload alt="第 58 页 · Cordis 插件体系"></p>
 <p>业务方只需要编写功能，在目标槽位上注册回调，就能直接进行功能开发，一般不需要考虑和其他组件的耦合</p>
 <p>具体实现可以参考<a href="https://mp.weixin.qq.com/s/3vtCkp6EbA5MhRERD6f17A">公众号文章</a>，这里不再额外赘述</p>
 <h2 id="L3-L4-下次再聊">L3 / L4 下次再聊</h2>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-59.png" srcset="/img/loading.gif" lazyload alt="第 59 页 · L3/L4: 下次再聊"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn9nlhij31hc0u07ek.jpg" srcset="/img/loading.gif" lazyload alt="第 59 页 · L3/L4: 下次再聊"></p>
 <p>ok，写到这里内容已经足够多了， 所以剩下来的L3 / L4 暂先略过，我们下次再聊</p>
 <h2 id="参考资料">参考资料</h2>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-60.png" srcset="/img/loading.gif" lazyload alt="第 60 页 · 参考资料: 博客推荐"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fn9vk8zj31hc0u0wyx.jpg" srcset="/img/loading.gif" lazyload alt="第 60 页 · 参考资料: 博客推荐"></p>
 <p>最后列一下 参考资料</p>
 <ul>
 <li><a href="https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/glossary.zh.md">DeepSeek Harness 术语表</a></li>
 <li><a href="https://jiaxuanstudio.com/zero-to-one/agent">猫猫观察员的AI思考</a></li>
 <li><a href="https://mp.weixin.qq.com/s/fiszF09DVLdahd6IxJNzcQ">锦恢的 AI Agent 小白教程</a></li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-61.png" srcset="/img/loading.gif" lazyload alt="第 61 页 · 参考资料: Agent知识框架"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik7fna2hodj31hc0u0gz0.jpg" srcset="/img/loading.gif" lazyload alt="第 61 页 · 参考资料: Agent知识框架"></p>
 <ul>
 <li><a href="https://tw93.fun/2026-03-21/agent.html">你不知道的 Agent：原理、架构与工程实践</a></li>
 <li><a href="https://docs.google.com/document/d/1hf0lKt1NqZoJ8pdXcOgArjJULEgaFw5a/edit">Building Reliable AI Agents with Gemini Neon 4</a></li>
@@ -1234,7 +1107,7 @@
 <li><a href="https://jiaxuanstudio.com/zero-to-one/agent/16-1">Agent测评文章汇总</a></li>
 <li><a href="https://aihaoji.com/dashboard/notebook-subscriptions/share_de39a2b9-a41b-caf7-c3cc-d86637fac429/note/d06a7417-0c32-eaef-4c35-bac9ca21f288?share_return_url=%2Fshare%2Fnotebook%2Fshare_de39a2b9-a41b-caf7-c3cc-d86637fac429%3Flogin_from%3Dshare">阿里巴巴-Open Code Review：百万真实任务验证的确定性工程与 Agent 协同</a></li>
 </ul>
-<p><img src="./deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/screenshots/slide-62.png" srcset="/img/loading.gif" lazyload alt="第 62 页 · 参考资料: AI Infra"></p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax2.sinaimg.cn/large/006GAeg6ly1ik7fnad4z6j31hc0u00z7.jpg" srcset="/img/loading.gif" lazyload alt="第 62 页 · 参考资料: AI Infra"></p>
 <ul>
 <li><a href="https://arxiv.org/pdf/2305.18290v2">经典论文：DPO 直接偏好优化，Your Language Model is Secretly a Reward Model</a></li>
 <li><a href="https://inferloop.dev/llm-infra/rag-infra/">RAG工程详解</a></li>
@@ -1404,6 +1277,21 @@
 
 
 
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
 
 
 
