@@ -1,0 +1,896 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" >
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/static/img/favicon.png">
+  <link rel="icon" href="/static/img/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="姚泽源">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="第 2 轮对话｜第一条模型消息只用了两秒，整轮为什么花了 6 分 56 秒？ 这版我会沿用你选的第一轮提问。上次我推荐用「好的」讲上下文，这次你把重点放在了 Agent Loop。第一轮查资料的经历更合适，因为它有一个真实的意外，足够把读者从 L0 一直带到 L2。 第一次模型响应里有三个工具调用。其中一个连命令都没能启动。可六分多钟以后，你还是收到了答案。中间发生了什么？ 我建议保留你原来的文章">
+<meta property="og:type" content="article">
+<meta property="og:title" content="代号647">
+<meta property="og:url" content="https://www.yaozeyuan.online/2026/12/20/2026/12/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/%E5%AF%B9%E8%AF%9D%E6%96%87%E7%A8%BF/%E7%AC%AC2%E8%BD%AE%E5%AF%B9%E8%AF%9D/index.html">
+<meta property="og:site_name" content="代号647">
+<meta property="og:description" content="第 2 轮对话｜第一条模型消息只用了两秒，整轮为什么花了 6 分 56 秒？ 这版我会沿用你选的第一轮提问。上次我推荐用「好的」讲上下文，这次你把重点放在了 Agent Loop。第一轮查资料的经历更合适，因为它有一个真实的意外，足够把读者从 L0 一直带到 L2。 第一次模型响应里有三个工具调用。其中一个连命令都没能启动。可六分多钟以后，你还是收到了答案。中间发生了什么？ 我建议保留你原来的文章">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-20T01:41:42.764Z">
+<meta property="article:modified_time" content="2026-12-20T01:41:42.764Z">
+<meta property="article:author" content="姚泽源">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>代号647</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+
+
+
+  
+<link rel="stylesheet" href="/static/css/jinkai.css">
+<link rel="stylesheet" href="/static/css/customer.css">
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"www.yaozeyuan.online","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"right","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":3},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":true,"follow_dnt":true,"baidu":"edcdb2b6206614cd62e6206e4c410bf5","google":null,"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null},"gtag":null,"woyaola":null,"cnzz":null},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+  
+    <!-- Baidu Analytics -->
+    <script async>
+      if (!Fluid.ctx.dnt) {
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?edcdb2b6206614cd62e6206e4c410bf5";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+      }
+    </script>
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+  
+<!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.0.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>代号647</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/ppt-share/" target="_self">
+                <i class="iconfont icon-link-fill"></i>
+                <span>PPT</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/static/img/banner/background.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text=""></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-20 09:41" pubdate>
+          2026年12月20日 上午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          <!-- compatible with older versions-->
+          3.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          <!-- compatible with older versions-->
+          28 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header"></h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1>第 2 轮对话｜第一条模型消息只用了两秒，整轮为什么花了 6 分 56 秒？</h1>
+<p>这版我会沿用你选的第一轮提问。上次我推荐用「好的」讲上下文，这次你把重点放在了 Agent Loop。第一轮查资料的经历更合适，因为它有一个真实的意外，足够把读者从 L0 一直带到 L2。</p>
+<p><strong>第一次模型响应里有三个工具调用。其中一个连命令都没能启动。可六分多钟以后，你还是收到了答案。中间发生了什么？</strong></p>
+<p>我建议保留你原来的文章标题，把这句话放在界面截图下面。「好的」那一轮留到压缩篇，届时再解释为什么摘要的序号 602 比上一轮回答的序号 594 大，位置却在它前面。</p>
+<h2 id="一、先把「具体分享」的前三分钟改顺">一、先把「具体分享」的前三分钟改顺</h2>
+<p>概要用 L1 到 L5，正文从 L0 开始，读者会误以为少了一层。建议全文统一为 L0 到 L4。开场只预告前三层，后两层放在文末，感兴趣的人可以继续读。</p>
+<table>
+<thead>
+<tr>
+<th>层次</th>
+<th>这一层回答的问题</th>
+<th>讲到哪里就够了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0 用户体验</td>
+<td>我只发了一句话，为什么等了 6 分 56 秒？</td>
+<td>放原问题、耗时和最终回复的头两句</td>
+</tr>
+<tr>
+<td>L1 Agent Loop</td>
+<td>第一次响应给了什么，谁来执行？</td>
+<td>跟完第一步，看见第二步开始</td>
+</tr>
+<tr>
+<td>L2 DSH 如何实现</td>
+<td>命令没跑起来，模型怎么知道？</td>
+<td>追踪一次失败如何写进日志、进入下一次请求</td>
+</tr>
+<tr>
+<td>L3 实现细节</td>
+<td>想自己验证，去哪里断点？</td>
+<td>在具体例子旁标出源码入口</td>
+</tr>
+<tr>
+<td>L4 模型与检索原理</td>
+<td>换模型、换检索策略，哪些约束会变？</td>
+<td>放延伸阅读</td>
+</tr>
+</tbody>
+</table>
+<p>你的 L0 从「只返回文本」讲到了「幻觉」，接着引出循环。这中间有个更容易让听众跟上的问题。</p>
+<blockquote>
+<p>我问它，网上有没有人写过 DSH 上下文管理的文章，还告诉它我电脑上有份源码。假设模型现在给我一段 PowerShell 命令，谁替我按下回车？如果命令没跑起来，谁负责告诉模型？</p>
+</blockquote>
+<p>这样自然就分出了模型和 Harness 的职责。模型提出动作，DSH 负责调度、执行和反馈。至于网页是否可靠、结论有没有证据，还要另行判断。</p>
+<p>标题里有「从发送消息到模型响应」，记得给界面留一句。按本地版本的客户端实现，<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/api/session-controller/src/commands.ts#L393-L409"><code>session.prompt</code></a> 返回 <code>accepted</code> 表示 Host 收到了输入。模型输出由 Host <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent-loop/src/assistant-stream.ts#L49-L98">边接收边组装</a>，界面通过已经建立的 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/api/session-controller/src/client/transport.ts#L210-L248"><code>session.follow</code> 订阅</a>显示更新。读者就知道为什么在提交接口的响应里找不到最终答案了。</p>
+<h2 id="二、L1-只讲前两步，把那次失败留下来">二、L1 只讲前两步，把那次失败留下来</h2>
+<p>我重新核对了你指定会话的第一轮。图里的数字是 Session 事件的 <code>seq</code>。沿着你提纲里「感知、决策、行动、反馈」的思路，我会用下面这张中文图替换通用示意图。箭头按本次日志排序，其他工具组合也可能并发执行。</p>
+<pre><code class=" mermaid">sequenceDiagram
+    participant H as DSH 主循环
+    participant M as 主模型
+    participant T as 工具
+    H-&gt;&gt;M: 第 1 步，发送问题、上下文和工具定义
+    M--&gt;&gt;H: 19 一次提出三项工具调用
+    H-&gt;&gt;T: 20 加载 dsh-doc
+    T--&gt;&gt;H: 21 返回技能说明
+    H-&gt;&gt;T: 22 搜索网页
+    T--&gt;&gt;H: 26 返回搜索结果
+    H-&gt;&gt;T: 27 请求 PowerShell 列目录
+    T--&gt;&gt;H: 30 沙箱准备失败，命令未运行
+    H-&gt;&gt;M: 第 2 步，带上调用记录和三个结果
+    M--&gt;&gt;H: 34 提出 glob 和两次 web_fetch
+</code></pre>
+<p>这里有三处值得改。</p>
+<p><strong>第一，口述和示例要对上。</strong> <code>seq 8</code> 中的路径含 <code>find-job</code>，正文示例漏了这一层，JSON 里还有原路径。公开分享时可以统一简写为「本地 DSH 仓库」。<code>19</code> 里的 <code>pwsh</code> 想列出仓库根目录和 <code>packages</code> 下的条目。<code>30</code> 的错误码是 <code>SANDBOX_PREPARATION_FAILED</code>，Windows 在准备沙箱权限时失败，命令没有执行。第二步确实出现了 <code>glob</code> 和两次 <code>web_fetch</code>。讲到这里就够了，日志不能证明是哪条信息单独导致了模型的选择。</p>
+<p><strong>第二，把「原始 JSON 返回值」改成「DSH 保存的第一条 assistant/message（节选，ID 已替换）」。</strong> 你贴出的 <code>seq</code>、<code>time</code>、<code>surfaceOp</code> 都来自 DSH，示例还省略了 <code>data.stream</code> 和 <code>message.source</code>。最值得放回来的恰好是 <code>data.stream</code> 最后一项里的结束原因。正文只用列三行，长 JSON 放到附录。</p>
+<table>
+<thead>
+<tr>
+<th>看哪一层</th>
+<th>本次第 1 步能看到什么</th>
+<th>它说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://api-docs.deepseek.com/zh-cn/api/create-message/">DeepSeek Messages 协议</a></td>
+<td>工具调用用 <code>tool_use</code>，自然结束用 <code>end_turn</code></td>
+<td>你稿里的 <code>tool_call</code> 和 <code>end</code> 要换掉</td>
+</tr>
+<tr>
+<td><a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm-deepseek/src/translate.ts#L97-L103">DSH 统一分片</a></td>
+<td><code>data.stream.at(-1).chunk.reason.kind</code> 为 <code>tool-calls</code></td>
+<td>这次生成以请求调用工具收尾</td>
+</tr>
+<tr>
+<td>DSH 组装的消息</td>
+<td><code>data.message.content</code> 中有 1 个 <code>reasoning</code> 块和 3 个 <code>tool-call</code> 块</td>
+<td>每个调用都有自己的 ID、工具名和参数</td>
+</tr>
+</tbody>
+</table>
+<p>协议一行按文档和<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm-deepseek/src/translate.ts#L128-L176">适配器转换代码</a>说明。这份历史日志没有保存原始 SSE。若想做原文对照，可以另录一个短例子，用 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/experimental/inspector/README.zh.md#L134-L140">Host 的 Network 面板</a>看 EventStream，标明是另一次请求。</p>
+<p><strong>第三，把「循环直到 stop_reason 为 end」改成「这一步结束了，谁决定还有没有下一步？」</strong> 同一次响应可以包含文字和工具调用。按 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent-loop/src/agent.ts#L547-L578">Agent 的处理逻辑</a>，正常生成完成后，先处理输出达到上限的情况，再从组装好的内容中找工具调用。常规工具执行完，DSH 会带着结果进入下一步。工具也能声明任务已完成。整轮收尾还要看有没有待处理输入，以及<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent-loop/src/agent.ts#L373-L410">结束前的插件钩子</a>有没有补充工作。</p>
+<p>这也是 Turn、Step 和工具调用最容易讲清的地方。你按了一次回车，主会话开了一个 Turn。第一个 Step 里，模型一次提出三个调用，DSH 处理完三个结果才写入 <code>31 step/end</code>。<code>32</code> 开始第二个 Step。建议删掉「子调用」这个笼统叫法，工具调用和子 Agent 各有自己的记录。</p>
+<h2 id="三、L2-的「何为事实」，最好让读者自己猜一次">三、L2 的「何为事实」，最好让读者自己猜一次</h2>
+<blockquote>
+<p>到第 2 步了。模型知道 PowerShell 失败了吗？如果知道，它读到的是第 19、27、30 条里的哪几条？</p>
+</blockquote>
+<p>我会先停一下，再展示这三条记录。</p>
+<table>
+<thead>
+<tr>
+<th>seq</th>
+<th>事件</th>
+<th>可以据此确认什么</th>
+<th>进入第二步的消息历史</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td><code>assistant/message</code></td>
+<td>模型提出调用 <code>pwsh</code></td>
+<td>是，保留调用内容和 ID</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>tool/call</code></td>
+<td>DSH 开始处理这次调用</td>
+<td>这条调度记录不单独进入</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>tool/result</code></td>
+<td>沙箱准备失败，命令未运行</td>
+<td>是，带上错误标记和错误文本</td>
+</tr>
+</tbody>
+</table>
+<p>我逐项对过，<code>19</code> 里第三个调用的 <code>id</code>、<code>27</code> 的 <code>callId</code> 和 <code>30</code> 消息里的 <code>toolCallId</code> 相同。事件 30 的 <code>sourceEventSeqs</code> 还指回 <code>[27]</code>。这比单看事件先后更有用，多个调用交错时也能凭 ID 找到各自的结果。<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/tools/src/batch.ts#L243-L264">工具日志写入代码</a>可以直接放在表下。</p>
+<p>如果要讲「何为事实」，我会再翻到 <code>38</code>。那次 <code>glob</code> 成功执行，返回 <code>No files found</code>，<code>isError</code> 为 <code>false</code>。<code>30</code> 和 <code>38</code> 都没给出文件清单。前者只能说明命令未启动，后者说明这次匹配没有结果。哪一条能证明仓库里没有源码？两条都不能。这比提前讲一段幻觉原理更有说服力。</p>
+<p><strong>日志里能看到的字段，模型未必原样收到。</strong> 事件 30 的 <code>data.error.code</code> 便于排查。按这版适配器重建，模型拿到的是 <code>tool_result</code> 块里的 <code>is_error: true</code> 和错误文本。这里正好可以落到你的「起居注」比喻上。Session 保存 DSH 记下的事件，surface 决定当前哪些事件生成消息、按什么顺序排列，适配器再把消息转成接口字段。</p>
+<p>我用本地 <code>841f76d3c5</code> 的 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/session/src/surface.ts#L602-L624">foldSurface</a> 和 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/llm/llm-deepseek/src/serialize.ts#L107-L145">serialize</a> 回放了前两步。下面是重建结果，省略正文和其他请求字段。</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs text">第一次请求的 surface    [7, 8, 9, 10, 11]<br>第二次请求的 surface    [7, 8, 9, 10, 11, 19, 21, 26, 30]<br><br>第二次请求<br>  system                 7  系统提示词<br>  tools                 12  请求配置中列出的 33 个工具定义<br>  messages[0]  user      8  你的问题，加上 9、10、11 的环境、技能和时间<br>  messages[1]  assistant 19  推理块和三个 tool_use<br>  messages[2]  user          21、26、30 合成三个 tool_result，第三个带错误标记<br></code></pre></td></tr></table></figure>
+<p>最后一行很值得问听众一句，<strong>第二条 user 消息是谁打的？</strong> 你没有再碰键盘。这是适配器把工具结果按 Messages 协议交还给模型。你原稿里「原始请求 + 工具结果」漏掉了中间的 assistant 消息，读者也就看不到工具返回值和调用 ID 怎么配对了。<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/agent-loop/src/agent.ts#L707-L724">请求构造</a>与<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/core/session/src/index.ts#L762-L799">消息派生</a>可以并排读。</p>
+<p>接下来讲 Cordis 也有了落点。<code>pwsh</code> 是谁放进工具列表的？<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/shell/tool-pwsh/src/index.ts#L642-L660">PowerShell 插件</a>通过 <code>ctx.tools.register</code> 注册它。这轮里还有一个细节，<code>30</code> 和 <code>48</code> 两次准备沙箱失败，<code>68–71</code> 出现由用户发起的权限设置变更，<code>76</code> 把更新后的运行环境交给模型，<code>79–83</code> 的 <code>pwsh</code> 调用成功了。这段可以用来讲权限由谁管理。几次命令不同，别据此断言改权限是唯一原因。</p>
+<h2 id="四、「飞轮成型」这一节，我会改成「6-分-56-秒花在哪儿了？」">四、「飞轮成型」这一节，我会改成「6 分 56 秒花在哪儿了？」</h2>
+<p><a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/client/ui-chat/src/client/chat/TurnProcessNodeView.tsx#L19-L31">界面计时</a>取 <code>turn/end</code> 与 <code>turn/start</code> 的时间差，再<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/client/ui-chat/src/client/chat/message-chrome.ts#L54-L63">取整到秒</a>。从 <code>4</code> 到 <code>227</code> 共 416.245 秒，正好是你稿子里的 6 分 56 秒。只统计主会话的第一轮，有 <strong>21 个 Step、21 条 assistant/message、35 次工具调用</strong>。前 20 条模型消息都带工具调用，最后一条才有回答正文。另外还有标题生成、搜索和子 Agent 的工作，所以这个 21 不能当作全部 HTTP 请求数。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:right">从本轮开始算</th>
+<th>实际发生的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2.035 秒</td>
+<td><code>19</code>，第一条模型消息已写入，提出三个工具调用</td>
+</tr>
+<tr>
+<td style="text-align:right">7.455 秒</td>
+<td><code>31</code>，第一步结束</td>
+</tr>
+<tr>
+<td style="text-align:right">393.699 秒</td>
+<td><code>225</code> 的流记录中出现最终回答的首段正文</td>
+</tr>
+<tr>
+<td style="text-align:right">414.852 秒</td>
+<td><code>225</code>，完整回答写入</td>
+</tr>
+<tr>
+<td style="text-align:right">416.245 秒</td>
+<td><code>227</code>，整轮结束</td>
+</tr>
+</tbody>
+</table>
+<p>首段正文的时间取自 Host 收到的分片，屏幕绘制还要再经过客户端。你放在「未能解释」里的 TTFT 也能讲清楚。第一步从 <code>6 step/start</code> 算到第一个有效推理片段只有 <strong>360 毫秒</strong>。<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/session/session-stats/src/projection.ts#L127-L159">TTFT 的起点和终点</a>与表里这几个时刻都不同。</p>
+<p>最出乎我意料的是两次 <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/tool-subagent-control/src/wait-agent.ts#L90-L116">wait_agent</a>。<code>197 → 200</code> 等了 98.534 秒，<code>207 → 210</code> 等了 168.007 秒，合计 <strong>266.541 秒，占整轮约 64%</strong>。这是主 Agent 等待输入的时间，子 Agent 同时还在工作。</p>
+<p>还有个细节可以当结尾。两次等待返回的内容都只有 <code>{&quot;timedOut&quot;:false}</code>。那调研结果在哪？看 <code>204</code> 和 <code>214</code>。两条<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/subagent/subagent/src/continuation-messages.ts#L155-L176">子 Agent 完成通知</a>连同各自的调研内容，以 <code>user/message</code> 进入后续步骤，来源都是 <code>subagent-settled</code>。开头你只提了一次问，整轮日志却有七条 <code>user/message</code>。按 <code>source.kind</code> 数一遍，正好是你的提问一条、环境与技能及时间三条、权限变更后的环境更新一条、子 Agent 完成通知两条。</p>
+<h2 id="五、最后几处，建议在写正文前改掉">五、最后几处，建议在写正文前改掉</h2>
+<ul>
+<li><strong>把「模型每次启动都失忆」改写成一次可验证的动作。</strong> 每次发请求前，DSH 都要组织这一步可用的上下文。即便命中缓存，逻辑上的输入依然存在。事件 19 里有 1,189 个未缓存输入 token、9,344 个缓存读取 token 和 408 个输出 token，正好合计 10,941。</li>
+<li><strong>把容量、效果和压缩策略分开。</strong> <code>13</code> 记录本次窗口为 1,048,576 token。<a href="https://platform.claude.com/docs/zh-CN/build-with-claude/context-windows#how-the-context-window-works">上下文窗口文档</a>讲长上下文可能影响召回，<a href="https://austery.github.io/content/notes/rmvDxxNubIg/">你引用的演讲</a>拿 Claude Code 举例，明确说 40% 随任务变化。DSH <a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/compaction/compaction-basic/src/config.ts#L172-L197">另按窗口、输出预留和余量计算压缩阈值</a>。举「工具返回 100 MB」的例子时，先讲<a href="https://github.com/deepseek-ai/deepseek-harness/blob/841f76d3c51966375ebed9b25512ebce4ac02079/packages/spill/spill-policy/src/index.ts#L92-L143">超大输出另存、保留预览与引用</a>，再讲长历史压缩。字节和 token 要分开标。</li>
+<li><strong>把「保证正确」拆成三个检查。</strong> 检索有没有找到相关资料，回答能不能由资料支持，输出格式能不能通过校验。<a href="https://arxiv.org/abs/2005.11401">RAG</a>能给生成提供外部证据。三项都值得测。你那组 1,000 个 UID 的数据很适合独立做评测，发表前补上 bad case 的计数单位、逻辑错误是否包含在内、判定方式和重复次数。</li>
+<li><strong>两处引文可以留，位置往后挪。</strong> <a href="https://arxiv.org/abs/2612.17483">SEISMOS</a> 确实列在 <a href="https://neurips.cc/Downloads/2026">NeurIPS 2026</a>，适合放在讲检索分块的脚注。<a href="https://zgys.cn/portals/outsourcing/demands/detail/1142173275191001088">吉利外包需求</a>确实写了五年，招聘梗可以保留。<a href="https://www.accenture.com/in-en/careers/jobdetails?id=ATCI-5945193-S2077697_en">埃森哲岗位</a>覆盖 Agent 和工作流集成，口径更宽。把「Agent 工程只有三年」改成「大模型驱动的 Agent 这几年才普及」更稳妥，<a href="https://arxiv.org/abs/2210.03629">ReAct</a> 初稿在 2022 年就已公开。温度那条也可以删掉，<a href="https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/">DeepSeek 文档</a>说明思考模式下该参数不生效。</li>
+</ul>
+<p>如果这次只改一处，我会把「Agent 循环是一个非常完美的模型」换成下面这句。它刚好把 L1 接到你最想写的 L2。</p>
+<blockquote>
+<p>画完这个圈，Agent 好像已经会干活了。可刚才那条 PowerShell 命令根本没跑起来。下一次请求里，我得把什么交给模型，才能让它分清「没跑起来」和「跑完了，没找到」？</p>
+</blockquote>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div></div>
+      <div>https://www.yaozeyuan.online/2026/12/20/2026/12/deepseek-harness流程解析/对话文稿/第2轮对话/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>姚泽源</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月20日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/20/2026/12/deepseek-harness%E6%B5%81%E7%A8%8B%E8%A7%A3%E6%9E%90/%E5%AF%B9%E8%AF%9D%E6%96%87%E7%A8%BF/%E7%AC%AC3%E8%BD%AE%E5%AF%B9%E8%AF%9D/" title="">
+                        <span class="hidden-mobile"></span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <div id="gitalk-container"></div>
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#gitalk-container', function() {
+      Fluid.utils.createCssLink('/css/gitalk.css')
+      Fluid.utils.createScript('https://lib.baomitu.com/gitalk/1.8.0/gitalk.min.js', function() {
+        var options = Object.assign(
+          {"clientID":"cb51e467ab7545f311d9","clientSecret":"8712d8263ec17f168dc461ec5ba948d71ea9fb06","repo":"YaoZeyuan.github.io","owner":"YaoZeyuan","admin":["YaoZeyuan"],"language":"zh-CN","labels":["Gitalk"],"perPage":10,"pagerDirection":"last","distractionFreeMode":false,"createIssueManually":false,"proxy":"https://cors-anywhere.azm.workers.dev/https://github.com/login/oauth/access_token","id":"pageId"},
+          {
+            id: '6a53ebad28220a984592b1580c7481c2'
+          }
+        )
+        var gitalk = new Gitalk(options);
+        gitalk.render('gitalk-container');
+      });
+    });
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+  
+  
+
+
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  
+      <script>
+        if (!window.MathJax) {
+          window.MathJax = {
+            tex    : {
+              inlineMath: { '[+]': [['$', '$']] }
+            },
+            loader : {
+              load: ['ui/lazy']
+            },
+            options: {
+              renderActions: {
+                insertedScript: [200, () => {
+                  document.querySelectorAll('mjx-container').forEach(node => {
+                    let target = node.parentNode;
+                    if (target.nodeName.toLowerCase() === 'li') {
+                      target.parentNode.classList.add('has-jax');
+                    }
+                  });
+                }, '', false]
+              }
+            }
+          };
+        } else {
+          MathJax.startup.document.state(0);
+          MathJax.texReset();
+          MathJax.typeset();
+          MathJax.typesetPromise();
+        }
+
+        Fluid.events.registerRefreshCallback(function() {
+          if ('MathJax' in window && MathJax.startup.document && typeof MathJax.startup.document.state === 'function') {
+            MathJax.startup.document.state(0);
+            MathJax.texReset();
+            MathJax.typeset();
+            MathJax.typesetPromise();
+          }
+        });
+      </script>
+    
+
+  <script  src="https://lib.baomitu.com/mathjax/3.2.2/es5/tex-mml-chtml.js" ></script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/static/js/customer.js"></script>
+<script src="/static/js/md5.min.js"></script>
+<script src="/static/js/gitalk.config.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
