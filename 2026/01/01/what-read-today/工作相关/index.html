@@ -28,6 +28,8 @@
 <meta property="og:site_name" content="代号647">
 <meta property="og:description" content="记录每天看到的优秀文章-工作相关">
 <meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik9z3sk1rnj31890k942g.jpg">
+<meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik9zrodwwmj31m20fcq5u.jpg">
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik6ld7qfjyj31vl0k9dl0.jpg">
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/mw690/006GAeg6ly1ik3yavjdy0j31sw0irtdc.jpg">
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ijvgsh5ur0j31290xe160.jpg">
@@ -37,11 +39,11 @@
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax3.sinaimg.cn/large/006GAeg6ly1ijuq6yi2bej30u0140k3v.jpg">
 <meta property="og:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ijnyrk8o8hj31400gxq6c.jpg">
 <meta property="article:published_time" content="2026-01-01T05:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-21T07:52:24.717Z">
+<meta property="article:modified_time" content="2026-12-22T13:56:04.608Z">
 <meta property="article:author" content="姚泽源">
 <meta property="article:tag" content="what-read-today">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik6ld7qfjyj31vl0k9dl0.jpg">
+<meta name="twitter:image" content="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik9z3sk1rnj31890k942g.jpg">
   
   
   
@@ -248,7 +250,7 @@
         <i class="iconfont icon-chart"></i>
         
           <!-- compatible with older versions-->
-          20k 字
+          21k 字
         
       </span>
     
@@ -260,7 +262,7 @@
         
         
           <!-- compatible with older versions-->
-          170 分钟
+          175 分钟
         
       </span>
     
@@ -316,6 +318,96 @@
 <li><a href="/2023/01/01/what-read-today/2023-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2023-工作相关</a></li>
 <li><a href="/2024/01/01/what-read-today/2024-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2024-工作相关</a></li>
 <li><a href="/2025/01/01/what-read-today/2025-%E5%B7%A5%E4%BD%9C%E7%9B%B8%E5%85%B3/">2025-工作相关</a></li>
+</ul>
+<h1>2026-12-22</h1>
+<ul>
+<li>关键词-BM25-Sparse-Dense检索的关系</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>检索方式</th>
+<th>如何计算相关性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关键词匹配</td>
+<td>文档是否包含指定关键词</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td>根据词频、逆文档频率、文档长度计算得分</td>
+</tr>
+<tr>
+<td>BGE-M3 Sparse</td>
+<td>由神经网络计算每个 Token 的重要性，再计算词项匹配得分</td>
+</tr>
+<tr>
+<td>Dense</td>
+<td>计算查询与文档向量的语义相似度</td>
+</tr>
+</tbody>
+</table>
+<p>BM25 和 Sparse都是以下面的稀疏变量表示文本，区别主要在于权重是怎么计算出来的。</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br>  <span class="hljs-attr">&quot;直播&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.3</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;流量&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.8</span><span class="hljs-punctuation">,</span><br>  <span class="hljs-attr">&quot;诊断&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0.9</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+<ul>
+<li>BM25 通过统计公式计算。</li>
+<li>BGE-M3 Sparse 通过训练好的神经网络计算，权重可以随上下文变化。</li>
+<li><a href="https://mp.weixin.qq.com/s/F3RLP483HizSmSeZlwzJyw">SPLADE</a> 还可以通过学习扩展原文中未出现的相关词项。</li>
+</ul>
+<p>因此，工程上常说的 BM25 + Sparse，通常指传统词项检索 + 学习型稀疏检索这两路召回。</p>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax1.sinaimg.cn/large/006GAeg6ly1ik9z3sk1rnj31890k942g.jpg" srcset="/img/loading.gif" lazyload alt="关键词-BM25-Sparse-Dense检索的关系"></p>
+<pre><code class=" mermaid">graph TD
+    A[文本检索] --&gt; B[词项检索 Lexical Search]
+    A --&gt; C[语义检索 Semantic Search]
+    B --&gt; D[传统方法]
+    B --&gt; E[学习型稀疏检索]
+    D --&gt; F[关键词匹配]
+    D --&gt; G[TF-IDF]
+    D --&gt; H[BM25]
+    E --&gt; I[BGE-M3 Sparse]
+    E --&gt; J[SPLADE]
+    C --&gt; K[Dense Embedding]
+</code></pre>
+<ul>
+<li>
+<p>RRF 有两个重要特性。</p>
+<ul>
+<li>单路检索排名越靠前，贡献越大。</li>
+<li>被多路检索同时召回的文档，可以累加多路贡献。</li>
+<li>另一个很大的优势是，它只使用排名，因此可以直接融合 BM25 得分、余弦相似度等不同量纲的检索结果，无需对原始分数做归一化。</li>
+<li>RRF 可以加入权重，当然也可以根据不同场景为检索策略配置不同权重</li>
+</ul>
+</li>
+<li>
+<p>完整的RAG检索架构</p>
+<ul>
+<li>这里需要注意两点。</li>
+<li>关键词匹配和 BM25 的召回结果往往高度相似。同时使用并给予相同权重，可能会重复放大关键词匹配信号。</li>
+<li>RRF 解决多路召回的排序融合问题，Reranker 则进一步判断查询与候选文档之间的实际相关性。</li>
+</ul>
+</li>
+</ul>
+<p><img src="https://mirror-4-web.bookflaneur.cn/https://tvax4.sinaimg.cn/large/006GAeg6ly1ik9zrodwwmj31m20fcq5u.jpg" srcset="/img/loading.gif" lazyload alt="完整的RAG检索架构"></p>
+<pre><code class=" mermaid">flowchart LR
+    Q[Query] --&gt; A[BM25]
+    Q --&gt; B[Dense]
+    Q --&gt; C[Learned Sparse]
+    A --&gt; D[Weighted RRF]
+    B --&gt; D
+    C --&gt; D
+    D --&gt; E[Reranker]
+    E --&gt; F[Top K 文档]
+    F --&gt; G[LLM]
+</code></pre>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/F3RLP483HizSmSeZlwzJyw">SPLADE 在稀疏向量搜索中的原理与应用详解</a>
+<ul>
+<li>介绍了向量检索的发展过程与原理</li>
+<li>但为什么又是ChallengeHub的作品</li>
+</ul>
+</li>
 </ul>
 <h1>2026-12-21</h1>
 <ul>
@@ -3117,6 +3209,21 @@ available to everyone.</p>
 
 
 
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
 
 
 
